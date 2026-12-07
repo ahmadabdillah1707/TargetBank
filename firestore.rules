@@ -1,0 +1,30 @@
+rules_version = '2';
+
+// =============================================================================
+// ISOLASI DATA TARGETBANK: SATU WORKSPACE PER AKUN
+//
+// Setiap akun hanya punya satu ruang kerja:  users/{uid}/...
+//   users/{uid}/transactions/{id}    → pemasukan & pengeluaran
+//   users/{uid}/savings_goals/{id}   → target tabungan
+//
+// Aturannya:
+//   • Harus login. Tanpa login, semua akses ditolak.
+//   • Akun hanya bisa membaca/menulis workspace dengan {uid} = uid miliknya.
+//     Akun A tidak bisa membuka, mengubah, atau menghapus data akun B.
+//   • Query lintas akun (collection group, mis. "semua transactions") ditolak.
+//   • Path lain di luar users/{uid}/... tidak punya aturan, jadi otomatis DITOLAK.
+//
+// Deploy: firebase deploy --only firestore:rules
+// =============================================================================
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isWorkspaceOwner(userId) {
+      return request.auth != null && request.auth.uid == userId;
+    }
+
+    match /users/{userId}/{document=**} {
+      allow read, write: if isWorkspaceOwner(userId);
+    }
+  }
+}
