@@ -171,7 +171,7 @@
     const FORM_INPUTS = {
       dash: ['dash-tx-nominal', 'dash-tx-date', 'dash-tx-note'],
       modal: ['modal-tx-nominal', 'modal-tx-date', 'modal-tx-note'],
-      deposit: ['deposit-nominal'],
+      deposit: ['deposit-nominal', 'deposit-date'],
       cash: ['cash-nominal', 'cash-date', 'cash-note']
     };
 
@@ -366,6 +366,10 @@
         filterMonth: getCurrentMonthISO(),
         searchQuery: '',
         depositGoalId: null,
+        depositDate: getTodayISO(),
+        calendarMonth: getCurrentMonthISO(),
+        calendarSelectedDate: getTodayISO(),
+        calendarFilter: 'all',
         reportMonth: null,
         simTarget: '15.000.000',
         simCurrent: '3.000.000',
@@ -978,7 +982,7 @@
         renderKeepingInputs(['modal-tx-nominal', 'modal-tx-date', 'modal-tx-note']);
       } else if (source === 'deposit') {
         state.depositAccount = acc;
-        renderKeepingInputs(['deposit-nominal']);
+        renderKeepingInputs(FORM_INPUTS.deposit);
       } else {
         state.txAccount = acc;
         renderKeepingInputs(['dash-tx-nominal', 'dash-tx-date', 'dash-tx-note']);
@@ -1276,9 +1280,10 @@
       render();
     };
 
-    window.openDepositModal = function(goalId) {
+    window.openDepositModal = function(goalId, date = getTodayISO()) {
       state.formError = null;
       state.depositGoalId = goalId;
+      state.depositDate = date || getTodayISO();
       render();
     };
 
@@ -1299,12 +1304,57 @@
         showInsufficientExpense('deposit', state.depositAccount, addAmt);
         return;
       }
+      const date = document.getElementById('deposit-date')?.value || state.depositDate || getTodayISO();
       state.formError = null;
       state.depositGoalId = null;
       render();
 
       // Setor = dana pindah dari saldo: tercatat sebagai pengeluaran "Setor ke Target"
-      await transferToGoal(goal, addAmt, { account: state.depositAccount });
+      await transferToGoal(goal, addAmt, { date, account: state.depositAccount });
+    };
+
+    window.shiftCalendarMonth = function(delta) {
+      const nextMonth = shiftMonthISO(state.calendarMonth || getCurrentMonthISO(), delta);
+      state.calendarMonth = nextMonth;
+      if (!state.calendarSelectedDate || !state.calendarSelectedDate.startsWith(nextMonth)) {
+        const today = getTodayISO();
+        state.calendarSelectedDate = today.startsWith(nextMonth) ? today : `${nextMonth}-01`;
+      }
+      render();
+    };
+
+    window.goCalendarToday = function() {
+      const today = getTodayISO();
+      state.calendarMonth = getCurrentMonthISO();
+      state.calendarSelectedDate = today;
+      render();
+    };
+
+    window.selectCalendarDate = function(dateStr) {
+      state.calendarSelectedDate = dateStr;
+      render();
+    };
+
+    window.setCalendarFilter = function(val) {
+      state.calendarFilter = val || 'all';
+      render();
+    };
+
+    window.openCalendarDeposit = function(dateStr) {
+      if (!state.goals.length) {
+        openNewGoal();
+        return;
+      }
+      const goalId = (state.calendarFilter || '').startsWith('goal:') ? state.calendarFilter.slice(5) : null;
+      const filteredGoal = goalId ? state.goals.find(g => g.id === goalId) : null;
+      const targetGoal = filteredGoal || state.goals[0];
+      openDepositModal(targetGoal.id, dateStr || state.calendarSelectedDate || getTodayISO());
+    };
+
+    window.openCalendarTx = function(dateStr) {
+      openQuickModal();
+      const dateEl = document.getElementById('modal-tx-date');
+      if (dateEl && dateStr) dateEl.value = dateStr;
     };
 
     window.deleteGoal = async function(id) {
@@ -1952,6 +2002,348 @@
       `;
     }
 
+    function formatCompactRupiah(amount) {
+      const val = Number(amount) || 0;
+      if (val >= 1_000_000) {
+        const jt = (val / 1_000_000).toFixed(val % 1_000_000 === 0 ? 0 : 1).replace('.', ',');
+        return `${jt}jt`;
+      }
+      if (val >= 1_000) {
+        return `${Math.round(val / 1_000)}rb`;
+      }
+      return `${val}`;
+    }
+
+    function formatCalendarDateLong(dateStr) {
+      if (!dateStr || !/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) return dateStr || '-';
+      const [y, m, d] = dateStr.split('-').map(Number);
+      return new Date(y, m - 1, d).toLocaleDateString('id-ID', {
+        weekday: 'long',
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric'
+      });
+    }
+
+    function getCalendarData(ym, filter = 'all') {
+      const targetYm = ym || getCurrentMonthISO();
+      const [yearStr, monthStr] = targetYm.split('-');
+      const year = Number(yearStr);
+      const month = Number(monthStr);
+      const daysInMonth = new Date(year, month, 0).getDate();
+      const rawFirstDay = new Date(year, month - 1, 1).getDay();
+      const leadingEmpty = (rawFirstDay + 6) % 7;
+
+      const transactionsByDate = {};
+      const depositTotalsByDate = {};
+      const incomeTotalsByDate = {};
+      const expenseTotalsByDate = {};
+      const activeTxDaySet = new Set();
+      let monthTxCount = 0;
+      let monthSavingsTotal = 0;
+      let monthIncomeTotal = 0;
+      let monthExpenseTotal = 0;
+      const goalFilterId = filter.startsWith('goal:') ? filter.slice(5) : null;
+
+      state.transactions.forEach(tx => {
+        if (!tx.date) return;
+        const amount = Number(tx.amount) || 0;
+        const isSavings = tx.category === GOAL_TRANSFER_CATEGORY.id || Boolean(tx.goalId);
+        const isIncome = tx.type === 'income';
+        const isExpense = !isSavings && !isIncome;
+
+        if (filter === 'income' && !isIncome) return;
+        if (filter === 'expense' && !isExpense) return;
+        if (filter === 'savings' && !isSavings) return;
+        if (goalFilterId && (!isSavings || tx.goalId !== goalFilterId)) return;
+
+        if (!transactionsByDate[tx.date]) transactionsByDate[tx.date] = [];
+        transactionsByDate[tx.date].push(tx);
+
+        if (tx.date.startsWith(targetYm)) {
+          monthTxCount += 1;
+          activeTxDaySet.add(tx.date);
+        }
+
+        if (isSavings) {
+          depositTotalsByDate[tx.date] = (depositTotalsByDate[tx.date] || 0) + amount;
+          if (tx.date.startsWith(targetYm)) {
+            monthSavingsTotal += amount;
+          }
+        } else if (isIncome) {
+          incomeTotalsByDate[tx.date] = (incomeTotalsByDate[tx.date] || 0) + amount;
+          if (tx.date.startsWith(targetYm)) {
+            monthIncomeTotal += amount;
+          }
+        } else {
+          expenseTotalsByDate[tx.date] = (expenseTotalsByDate[tx.date] || 0) + amount;
+          if (tx.date.startsWith(targetYm)) {
+            monthExpenseTotal += amount;
+          }
+        }
+      });
+
+      const deadlinesByDate = {};
+      state.goals.forEach(goal => {
+        if (filter === 'income' || filter === 'expense') return;
+        if (goalFilterId && goal.id !== goalFilterId) return;
+        if (!goal.deadline) return;
+        if (!deadlinesByDate[goal.deadline]) deadlinesByDate[goal.deadline] = [];
+        deadlinesByDate[goal.deadline].push(goal);
+      });
+
+      return {
+        ym: targetYm,
+        year,
+        month,
+        daysInMonth,
+        leadingEmpty,
+        transactionsByDate,
+        depositTotalsByDate,
+        incomeTotalsByDate,
+        expenseTotalsByDate,
+        deadlinesByDate,
+        monthTxCount,
+        monthSavingsTotal,
+        monthIncomeTotal,
+        monthExpenseTotal,
+        monthNetTotal: monthIncomeTotal - monthExpenseTotal - monthSavingsTotal,
+        activeTxDays: activeTxDaySet.size
+      };
+    }
+
+    function renderTransactionCalendarTab(summary) {
+      const ym = state.calendarMonth || getCurrentMonthISO();
+      const selectedDate = state.calendarSelectedDate || getTodayISO();
+      const filter = state.calendarFilter || 'all';
+      const todayISO = getTodayISO();
+      const cal = getCalendarData(ym, filter);
+
+      const weekdays = ['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min'];
+      const dayCells = [];
+
+      for (let i = 0; i < cal.leadingEmpty; i++) {
+        dayCells.push(`<div class="min-h-[64px] sm:min-h-[82px] rounded-xl bg-slate-50/60 border border-slate-100/70"></div>`);
+      }
+
+      for (let day = 1; day <= cal.daysInMonth; day++) {
+        const dd = String(day).padStart(2, '0');
+        const dateStr = `${cal.ym}-${dd}`;
+        const dayIncome = cal.incomeTotalsByDate[dateStr] || 0;
+        const dayExpense = cal.expenseTotalsByDate[dateStr] || 0;
+        const daySavings = cal.depositTotalsByDate[dateStr] || 0;
+        const dayDeadlines = cal.deadlinesByDate[dateStr] || [];
+        const isToday = dateStr === todayISO;
+        const isSelected = dateStr === selectedDate;
+
+        const baseCls = isSelected
+          ? 'bg-blue-50/90 border-blue-500 ring-2 ring-blue-500/20'
+          : isToday
+            ? 'bg-white border-blue-200 hover:border-blue-300'
+            : 'bg-white border-slate-200/70 hover:border-slate-300 hover:bg-slate-50/70';
+
+        dayCells.push(`
+          <button
+            type="button"
+            onclick="selectCalendarDate('${dateStr}')"
+            class="min-h-[64px] sm:min-h-[82px] p-1 sm:p-1.5 rounded-xl border text-left flex flex-col justify-between transition ${baseCls}"
+          >
+            <div class="flex items-center justify-between gap-1 w-full">
+              <span class="text-xs sm:text-sm font-semibold tabular-nums ${isToday ? 'inline-flex items-center justify-center w-6 h-6 rounded-full bg-blue-600 text-white' : isSelected ? 'text-blue-700' : 'text-slate-700'}">${day}</span>
+              ${dayDeadlines.length ? `<span class="w-2 h-2 rounded-full bg-amber-500 shrink-0" title="${dayDeadlines.length} tenggat target"></span>` : ''}
+            </div>
+            <div class="w-full mt-1 space-y-0.5">
+              ${dayIncome > 0 ? `
+                <div class="px-1 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200/70 text-[9px] sm:text-[10px] leading-tight font-semibold tabular-nums truncate">+${formatCompactRupiah(dayIncome)}</div>
+              ` : ''}
+              ${dayExpense > 0 ? `
+                <div class="px-1 py-0.5 rounded bg-rose-50 text-rose-700 border border-rose-200/70 text-[9px] sm:text-[10px] leading-tight font-semibold tabular-nums truncate">-${formatCompactRupiah(dayExpense)}</div>
+              ` : ''}
+              ${daySavings > 0 ? `
+                <div class="px-1 py-0.5 rounded bg-teal-50 text-teal-700 border border-teal-200/70 text-[9px] sm:text-[10px] leading-tight font-semibold tabular-nums truncate">${formatCompactRupiah(daySavings)}</div>
+              ` : ''}
+            </div>
+          </button>
+        `);
+      }
+
+      const selectedTransactions = cal.transactionsByDate[selectedDate] || [];
+      const selectedIncomeTotal = cal.incomeTotalsByDate[selectedDate] || 0;
+      const selectedExpenseTotal = cal.expenseTotalsByDate[selectedDate] || 0;
+      const selectedDepositTotal = cal.depositTotalsByDate[selectedDate] || 0;
+      const selectedDeadlines = cal.deadlinesByDate[selectedDate] || [];
+
+      return `
+        <div class="space-y-5">
+          <!-- RINGKASAN BULAN INI -->
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+            <div class="${UI.card} p-4">
+              <p class="text-xs font-medium text-slate-500">Pemasukan Bulan Ini</p>
+              <p class="text-lg sm:text-xl font-bold text-emerald-600 tabular-nums mt-1">+${formatRupiah(cal.monthIncomeTotal)}</p>
+              <p class="text-xs text-slate-400 mt-0.5">${formatMonthLabel(cal.ym)}</p>
+            </div>
+            <div class="${UI.card} p-4">
+              <p class="text-xs font-medium text-slate-500">Pengeluaran Bulan Ini</p>
+              <p class="text-lg sm:text-xl font-bold text-rose-600 tabular-nums mt-1">-${formatRupiah(cal.monthExpenseTotal)}</p>
+              <p class="text-xs text-slate-400 mt-0.5">Di luar setor target</p>
+            </div>
+            <div class="${UI.card} p-4">
+              <p class="text-xs font-medium text-slate-500">Setor Target</p>
+              <p class="text-lg sm:text-xl font-bold text-teal-600 tabular-nums mt-1">${formatRupiah(cal.monthSavingsTotal)}</p>
+              <p class="text-xs text-slate-400 mt-0.5">Tabungan bulan ini</p>
+            </div>
+            <div class="${UI.card} p-4">
+              <p class="text-xs font-medium text-slate-500">Arus Kas Bersih</p>
+              <p class="text-lg sm:text-xl font-bold ${cal.monthNetTotal >= 0 ? 'text-blue-600' : 'text-rose-600'} tabular-nums mt-1">${cal.monthNetTotal >= 0 ? '+' : '-'}${formatRupiah(Math.abs(cal.monthNetTotal))}</p>
+              <p class="text-xs text-slate-400 mt-0.5">${cal.monthTxCount} transaksi · ${cal.activeTxDays} hari aktif</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+            <!-- KALENDER TRANSAKSI INTERAKTIF -->
+            <section class="lg:col-span-7 ${UI.card} p-4 sm:p-5">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+                <div class="flex items-center gap-2">
+                  <button type="button" onclick="shiftCalendarMonth(-1)" aria-label="Bulan sebelumnya" class="w-10 h-10 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 flex items-center justify-center text-slate-700 transition">
+                    <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                  </button>
+                  <div class="min-w-[132px] text-center">
+                    <h2 class="text-base font-bold text-slate-900">${formatMonthLabel(cal.ym)}</h2>
+                  </div>
+                  <button type="button" onclick="shiftCalendarMonth(1)" aria-label="Bulan berikutnya" class="w-10 h-10 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 flex items-center justify-center text-slate-700 transition">
+                    <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                  </button>
+                  <button type="button" onclick="goCalendarToday()" class="h-10 px-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 transition">
+                    Hari Ini
+                  </button>
+                </div>
+
+                <div class="min-w-[180px]">
+                  <select onchange="setCalendarFilter(this.value)" aria-label="Filter jenis transaksi" class="${UI.fieldBase} h-10 px-3 text-sm bg-white">
+                    <option value="all" ${filter === 'all' ? 'selected' : ''}>Semua transaksi</option>
+                    <option value="income" ${filter === 'income' ? 'selected' : ''}>Pemasukan</option>
+                    <option value="expense" ${filter === 'expense' ? 'selected' : ''}>Pengeluaran</option>
+                    <option value="savings" ${filter === 'savings' ? 'selected' : ''}>Setor target</option>
+                    ${state.goals.length ? `
+                      <optgroup label="Per Target Tabungan">
+                        ${state.goals.map(g => `<option value="goal:${g.id}" ${filter === `goal:${g.id}` ? 'selected' : ''}>${escapeHTML(g.title)}</option>`).join('')}
+                      </optgroup>
+                    ` : ''}
+                  </select>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-7 gap-1 sm:gap-2 mb-2">
+                ${weekdays.map(w => `<div class="text-center text-[11px] font-semibold uppercase tracking-wide text-slate-400 py-1">${w}</div>`).join('')}
+              </div>
+
+              <div class="grid grid-cols-7 gap-1 sm:gap-2">
+                ${dayCells.join('')}
+              </div>
+
+              <div class="flex flex-wrap items-center gap-x-4 gap-y-2 mt-4 pt-3 border-t border-slate-100 text-xs text-slate-500">
+                <span class="inline-flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> Pemasukan
+                </span>
+                <span class="inline-flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span> Pengeluaran
+                </span>
+                <span class="inline-flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-teal-500"></span> Setor target
+                </span>
+                <span class="inline-flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span> Tenggat target
+                </span>
+              </div>
+            </section>
+
+            <!-- DETAIL TANGGAL TERPILIH -->
+            <section class="lg:col-span-5 ${UI.card} p-4 sm:p-5 space-y-4">
+              <div>
+                <p class="text-xs font-medium text-slate-500">Detail Transaksi</p>
+                <h3 class="text-base font-bold text-slate-900 mt-0.5">${formatCalendarDateLong(selectedDate)}</h3>
+              </div>
+
+              <div class="grid grid-cols-3 gap-2">
+                <div class="p-2.5 rounded-xl bg-emerald-50/70 border border-emerald-200/60">
+                  <p class="text-[11px] font-medium text-emerald-700">Pemasukan</p>
+                  <p class="text-xs sm:text-sm font-bold text-emerald-700 tabular-nums mt-0.5 truncate">+${formatRupiah(selectedIncomeTotal)}</p>
+                </div>
+                <div class="p-2.5 rounded-xl bg-rose-50/70 border border-rose-200/60">
+                  <p class="text-[11px] font-medium text-rose-700">Pengeluaran</p>
+                  <p class="text-xs sm:text-sm font-bold text-rose-700 tabular-nums mt-0.5 truncate">-${formatRupiah(selectedExpenseTotal)}</p>
+                </div>
+                <div class="p-2.5 rounded-xl bg-teal-50/70 border border-teal-200/60">
+                  <p class="text-[11px] font-medium text-teal-700">Setor Target</p>
+                  <p class="text-xs sm:text-sm font-bold text-teal-700 tabular-nums mt-0.5 truncate">${formatRupiah(selectedDepositTotal)}</p>
+                </div>
+              </div>
+
+              ${selectedDeadlines.length ? `
+                <div class="space-y-2">
+                  <p class="text-xs font-semibold uppercase tracking-wide text-amber-600">Tenggat Target</p>
+                  ${selectedDeadlines.map(goal => {
+                    const m = calculateGoalMetrics(goal.targetAmount, goal.currentAmount, goal.deadline);
+                    return `
+                      <div class="p-3 rounded-xl bg-amber-50/70 border border-amber-200/70 space-y-2">
+                        <div class="flex items-center justify-between gap-2">
+                          <span class="text-sm font-semibold text-slate-900 truncate">${escapeHTML(goal.title)}</span>
+                          <span class="text-xs font-semibold text-amber-700 tabular-nums">${formatProgress(m.progress)}</span>
+                        </div>
+                        <div class="w-full h-2 rounded-full bg-amber-100 overflow-hidden">
+                          <div class="h-full rounded-full bg-amber-500" style="width: ${progressBarWidth(m.progress)}%"></div>
+                        </div>
+                        <div class="flex items-center justify-between text-xs text-slate-600 tabular-nums">
+                          <span>${formatRupiah(goal.currentAmount)}</span>
+                          <span>dari ${formatRupiah(goal.targetAmount)}</span>
+                        </div>
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+              ` : ''}
+
+              <div class="space-y-2">
+                <p class="text-xs font-semibold uppercase tracking-wide text-slate-400">Aktivitas Keuangan (${selectedTransactions.length})</p>
+                ${selectedTransactions.length ? selectedTransactions.map(tx => {
+                  const accLabel = ACCOUNTS[tx.account]?.short || 'ATM';
+                  const isSavings = tx.category === GOAL_TRANSFER_CATEGORY.id || Boolean(tx.goalId);
+                  const isIncome = tx.type === 'income';
+                  const catMeta = isSavings ? GOAL_TRANSFER_CATEGORY : getCategoryMeta(tx.type, tx.category);
+                  const title = isSavings
+                    ? (tx.goalTitle || tx.note || 'Setor ke Target')
+                    : (tx.note || catMeta.label);
+                  const subtitle = isSavings
+                    ? `Tabungan · ${accLabel}${tx.note && tx.note !== tx.goalTitle ? ` · ${tx.note}` : ''}`
+                    : `${catMeta.label} · ${accLabel}`;
+                  const amountClass = isSavings
+                    ? 'text-teal-600'
+                    : isIncome
+                      ? 'text-emerald-600'
+                      : 'text-rose-600';
+                  const amountPrefix = isIncome ? '+' : isSavings ? '' : '-';
+
+                  return `
+                    <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/70 flex items-center justify-between gap-3">
+                      <div class="min-w-0">
+                        <p class="text-sm font-semibold text-slate-900 truncate">${escapeHTML(title)}</p>
+                        <p class="text-xs text-slate-500 mt-0.5 truncate">${escapeHTML(subtitle)}</p>
+                      </div>
+                      <span class="text-sm font-bold ${amountClass} tabular-nums shrink-0">${amountPrefix}${formatRupiah(tx.amount)}</span>
+                    </div>
+                  `;
+                }).join('') : `
+                  <div class="p-4 rounded-xl bg-slate-50 border border-dashed border-slate-200 text-center">
+                    <p class="text-sm text-slate-500">Belum ada pemasukan, pengeluaran, atau setoran di tanggal ini.</p>
+                  </div>
+                `}
+              </div>
+            </section>
+          </div>
+        </div>
+      `;
+    }
+
     // --- RENDER APLIKASI (SETELAH MASUK) ---
     function renderApp() {
       const summary = getSummary();
@@ -1959,6 +2351,7 @@
         { id: 'dashboard', label: 'Beranda', icon: 'layout-dashboard' },
         { id: 'transactions', label: 'Transaksi', icon: 'receipt' },
         { id: 'goals', label: 'Target', icon: 'target' },
+        { id: 'calendar', label: 'Kalender', icon: 'calendar-days' },
         { id: 'simulator', label: 'Simulasi', icon: 'calculator' },
         { id: 'reports', label: 'Laporan', icon: 'pie-chart' }
       ];
@@ -2462,19 +2855,20 @@
                   </div>
                 </div>
               ` : ''}
+              ${state.activeTab === 'calendar' ? renderTransactionCalendarTab(summary) : ''}
             </main>
           </div>
 
           <!-- NAVIGASI BAWAH (HP) -->
           <nav class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white/90 backdrop-blur-md border-t border-slate-200/70 nav-safe" aria-label="Navigasi utama">
             <div class="h-16 px-1 flex items-center">
-              ${navItems.slice(0, 2).map(navBtn).join('')}
+              ${navItems.slice(0, 3).map(navBtn).join('')}
               <div class="w-16 shrink-0 flex justify-center">
                 <button onclick="openQuickModal()" aria-label="Catat transaksi" class="w-12 h-12 -mt-6 rounded-2xl bg-blue-600 text-white flex items-center justify-center shadow-lg shadow-blue-600/30 active:scale-95 transition">
                   <i data-lucide="plus" class="w-6 h-6"></i>
                 </button>
               </div>
-              ${navItems.slice(2).map(navBtn).join('')}
+              ${navItems.slice(3).map(navBtn).join('')}
             </div>
           </nav>
 
@@ -2525,6 +2919,10 @@
           `, 'closeDepositModal', `
             <form onsubmit="handleDepositSubmit(event)" class="space-y-4">
               ${renderNominalField('deposit-nominal', 'Nominal', '', '250.000', true)}
+              <div class="min-w-0">
+                <label for="deposit-date" class="${UI.label}">Tanggal setor</label>
+                <input id="deposit-date" type="date" value="${state.depositDate || getTodayISO()}" class="${UI.field}" />
+              </div>
               ${renderAccountPicker('deposit', state.depositAccount, 'expense', summary)}
               ${renderGoalTransferInfo(depositGoal, state.depositAccount)}
               ${renderFormError('deposit')}
