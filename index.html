@@ -1335,6 +1335,14 @@
       render();
     };
 
+    window.selectCalendarMonth = function(ym) {
+      if (!ym) return;
+      state.calendarMonth = ym;
+      const today = getTodayISO();
+      state.calendarSelectedDate = today.startsWith(ym) ? today : `${ym}-01`;
+      render();
+    };
+
     window.setCalendarFilter = function(val) {
       state.calendarFilter = val || 'all';
       render();
@@ -2092,6 +2100,33 @@
         deadlinesByDate[goal.deadline].push(goal);
       });
 
+      const yearlyMonths = Array.from({ length: 12 }, (_, idx) => {
+        const mNum = idx + 1;
+        const mKey = `${yearStr}-${String(mNum).padStart(2, '0')}`;
+        const mLabel = new Date(year, idx, 1).toLocaleDateString('id-ID', { month: 'long' });
+        return { month: mNum, ym: mKey, label: mLabel, income: 0, expense: 0 };
+      });
+      let yearIncomeTotal = 0;
+      let yearExpenseTotal = 0;
+
+      Object.entries(incomeTotalsByDate).forEach(([dateStr, total]) => {
+        if (!dateStr.startsWith(`${yearStr}-`)) return;
+        const mIdx = Number(dateStr.slice(5, 7)) - 1;
+        if (yearlyMonths[mIdx]) {
+          yearlyMonths[mIdx].income += total;
+          yearIncomeTotal += total;
+        }
+      });
+
+      Object.entries(expenseTotalsByDate).forEach(([dateStr, total]) => {
+        if (!dateStr.startsWith(`${yearStr}-`)) return;
+        const mIdx = Number(dateStr.slice(5, 7)) - 1;
+        if (yearlyMonths[mIdx]) {
+          yearlyMonths[mIdx].expense += total;
+          yearExpenseTotal += total;
+        }
+      });
+
       return {
         ym: targetYm,
         year,
@@ -2108,7 +2143,10 @@
         monthIncomeTotal,
         monthExpenseTotal,
         monthNetTotal: monthIncomeTotal - monthExpenseTotal - monthSavingsTotal,
-        activeTxDays: activeTxDaySet.size
+        activeTxDays: activeTxDaySet.size,
+        yearlyMonths,
+        yearIncomeTotal,
+        yearExpenseTotal
       };
     }
 
@@ -2340,6 +2378,48 @@
               </div>
             </section>
           </div>
+
+          <!-- REKAP 1-12 BULAN -->
+          <section class="${UI.card} p-4 sm:p-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+              <div>
+                <h3 class="text-base font-bold text-slate-900">Rekap Pemasukan & Pengeluaran ${cal.year} (1–12 Bulan)</h3>
+                <p class="text-xs text-slate-500 mt-0.5">Klik bulan untuk langsung melihat detail kalendernya.</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-3 text-xs font-semibold tabular-nums">
+                <span class="px-2.5 py-1.5 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200/70">Total Masuk: +${formatRupiah(cal.yearIncomeTotal)}</span>
+                <span class="px-2.5 py-1.5 rounded-lg bg-rose-50 text-rose-700 border border-rose-200/70">Total Keluar: -${formatRupiah(cal.yearExpenseTotal)}</span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2.5">
+              ${cal.yearlyMonths.map(m => {
+                const isCurrent = m.ym === cal.ym;
+                return `
+                  <button
+                    type="button"
+                    onclick="selectCalendarMonth('${m.ym}')"
+                    class="p-3 rounded-xl border text-left transition ${isCurrent ? 'bg-blue-50/80 border-blue-500 ring-2 ring-blue-500/15' : 'bg-white border-slate-200/70 hover:border-slate-300 hover:bg-slate-50/70'}"
+                  >
+                    <div class="flex items-center justify-between gap-2 mb-2">
+                      <span class="text-xs sm:text-sm font-bold ${isCurrent ? 'text-blue-700' : 'text-slate-900'}">${m.month}. ${escapeHTML(m.label)}</span>
+                      ${isCurrent ? '<span class="w-2 h-2 rounded-full bg-blue-600 shrink-0"></span>' : ''}
+                    </div>
+                    <div class="space-y-1 text-xs tabular-nums">
+                      <div class="flex items-center justify-between gap-1">
+                        <span class="text-slate-500">Masuk</span>
+                        <span class="font-semibold text-emerald-600">+${formatRupiah(m.income)}</span>
+                      </div>
+                      <div class="flex items-center justify-between gap-1">
+                        <span class="text-slate-500">Keluar</span>
+                        <span class="font-semibold text-rose-600">-${formatRupiah(m.expense)}</span>
+                      </div>
+                    </div>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </section>
         </div>
       `;
     }
