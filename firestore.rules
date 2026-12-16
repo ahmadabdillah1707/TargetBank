@@ -1,30 +1,80 @@
 rules_version = '2';
 
 // =============================================================================
-// ISOLASI DATA TARGETBANK: SATU WORKSPACE PER AKUN
+// ISOLASI DATA & LISENSI PRO TARGETBANK
 //
-// Setiap akun hanya punya satu ruang kerja:  users/{uid}/...
-//   users/{uid}/transactions/{id}    → pemasukan & pengeluaran
-//   users/{uid}/savings_goals/{id}   → target tabungan
+// 1. Setiap akun memiliki workspace pribadi di users/{uid}/...
+// 2. Status Pro tersimpan di dokumen users/{uid} (plan: "pro", licenseCode: "...")
+//    dan hanya bisa diaktifkan oleh Admin atau saat menukarkan kode lisensi
+//    yang berstatus "unused" di koleksi licenses/{code} secara atomik (writeBatch).
+// 3. Hanya Admin yang bisa membuat, melihat daftar (list), atau menghapus kode lisensi.
 //
-// Aturannya:
-//   • Harus login. Tanpa login, semua akses ditolak.
-//   • Akun hanya bisa membaca/menulis workspace dengan {uid} = uid miliknya.
-//     Akun A tidak bisa membuka, mengubah, atau menghapus data akun B.
-//   • Query lintas akun (collection group, mis. "semua transactions") ditolak.
-//   • Path lain di luar users/{uid}/... tidak punya aturan, jadi otomatis DITOLAK.
-//
-// Deploy: firebase deploy --only firestore:rules
+// PENTING: Ganti email di fungsi isAdmin() dengan email Google admin milikmu,
+// lalu deploy aturan ini dengan:
+//   firebase deploy --only firestore:rules
 // =============================================================================
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    function isWorkspaceOwner(userId) {
-      return request.auth != null && request.auth.uid == userId;
+    function isSignedIn() {
+      return request.auth != null;
     }
 
-    match /users/{userId}/{document=**} {
-      allow read, write: if isWorkspaceOwner(userId);
+    function isWorkspaceOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isAdmin() {
+      return isSignedIn()
+        && request.auth.token.email != null
+        && request.auth.token.email in [
+          'ahmadabdillah1707@gmail.com'
+        ];
+    }
+
+    // Dokumen profil / status Pro pengguna: users/{uid}
+    match /users/{userId} {
+      allow read: if isWorkspaceOwner(userId) || isAdmin();
+      allow create, update: if isAdmin() || (
+        isWorkspaceOwner(userId)
+        && request.resource.data.plan == 'pro'
+        && request.resource.data.licenseCode is string
+        && getAfter(/databases/$(database)/documents/licenses/$(request.resource.data.licenseCode)).data.status == 'used'
+        && getAfter(/databases/$(database)/documents/licenses/$(request.resource.data.licenseCode)).data.usedBy == request.auth.uid
+      );
+      allow delete: if isAdmin();
+
+      // Workspace pribadi: transactions & savings_goals
+      match /{document=**} {
+        allow read, write: if isWorkspaceOwner(userId);
+      }
+    }
+
+    // Koleksi kode lisensi: licenses/{code}
+    // Pengguna biasa hanya boleh `get` kode spesifik yang diketik (tidak boleh `list`),
+    // dan hanya boleh mengklaim kode yang masih `unused` menjadi `used` atas uid sendiri.
+    match /licenses/{code} {
+      allow get: if isSignedIn();
+      allow list, create, delete: if isAdmin();
+      allow update: if isAdmin() || (
+        isSignedIn()
+        && resource.data.status == 'unused'
+        && request.resource.data.status == 'used'
+        && request.resource.data.usedBy == request.auth.uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'usedBy', 'usedByEmail', 'usedAt'])
+      );
+    }
+
+    // Koleksi aktivasi Pro otomatis dari Webhook Lynk.id: pro_grants/{email}
+    // Hanya ditulis oleh server (Netlify Function / Firebase Admin) atau Admin.
+    // Pengguna hanya boleh membaca dokumen milik email akun Google-nya sendiri.
+    match /pro_grants/{email} {
+      allow get: if isAdmin() || (
+        isSignedIn()
+        && request.auth.token.email != null
+        && request.auth.token.email.lower() == email
+      );
+      allow list, write: if isAdmin();
     }
   }
 }

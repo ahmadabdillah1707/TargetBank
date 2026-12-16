@@ -3,15 +3,39 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="theme-color" content="#2563EB" />
+  <meta name="theme-color" id="meta-theme-color" content="#0b0c0e" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('targetbank_theme');
+        var isDark = saved ? saved === 'dark' : true;
+        document.documentElement.classList.toggle('dark', isDark);
+        var meta = document.getElementById('meta-theme-color');
+        if (meta) meta.setAttribute('content', isDark ? '#0b0c0e' : '#2563EB');
+      } catch (e) {
+        document.documentElement.classList.add('dark');
+      }
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <!-- Logo tab disematkan langsung (data URI): tetap tampil walau index.html dibuka langsung,
        di-deploy tanpa file lain, atau browser masih menyimpan cache favicon lama.
-       PNG 32px = cadangan untuk browser tanpa dukungan SVG; SVG (terakhir) dipilih Chrome/Firefox/Edge. -->
-  <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAADPElEQVR4AexXS08TURg9d7APHgVRwEeMmthijIpRETVqqInagOICgmEhisVEFxoXxsQY3SggiRtdGI0KaOJC3RlEEP6AEkNI1KhJjUU0BtryKJRHC3O93wzULkg7g1A23vR0vvle59x759FKiBjLynmyrbL3qs3peWWt9HTbKj18LqD0Ej1tojdxRFAiLMDq9B2yGL2fAHYDDIcZsApzNJReoidE71SD5+M6Z28BpoYiwHrK52BMfiMS10z55+/A2FqJsdfTIiRaEibJDYjzkMAeEbeUavCVCu4VAvH9MKwkbiFEtseXOYKNyXaJgy2YAOKWGDDrCy/ZxJBojJiRTpO4JZ014XT7ZiNaqtLRWr0E+cIOB3QaugUssTDcOWvBgwup8PhleAUeCvv2GQsoppP/74NIS2FZvhltNTRjE2qeB1BSNYBigdoXAdhzTMpqHNtn1tIqnKNpBVZnSXh2eTGul6fAksjQ1D6mHM8VJYGQbGZoeT+O1CSGqpMpeHIxDVlpmlprW4GinWZssy4Kqy4Vszx/NAmRKN5jCsd3bzDA6UgMn0czNMm82ziC7NNeXaBtiUY8HdMkgJITRCbN3CxuO0MCQLZRLAqhZK8Z5KMY+Zm4v6hGC0RbLWnA/i1GVIv9Lcw1IT9HtQ9uNeFIngk3K1KwSyw7xShnR7ZBW1ORpVnAL++kSAf6hji8g7Ji+4Zk/O5Xbf8IR/8wV/z+gOpTTmJ8aRYQo8+sw/8FaF6BwLi6v6NBjvGQagfGOIZHVTsofBSjvZjOJTsWNAv40SvjwJU+vPsawufuScX+4J4Agfzke/slpPi7PXN4EdL7mp6CeesNWJ6eADoSYtlUE2v2FI+5AgW5JtB74OmlNOgB1Ti2i6cWsURBTAHN4iVTVjuA47cGdYFq2jqCUajVkPhJxntUc+ZvWVxjHa4JtIu91wOqodqZu6peDt4jgaMTCzUEN23BwgkAOqUJ2XCfcwwgzoM4J5nhnuR+nO4GZxVx5of4/3nie116F20BXA0ZL2XOC8G5G/M8ONDFueRw1WU2EpUigIxv9VnN/lDmJoBfA0eTSPxJ/n8F1Su9RE/qPRTM2OiqX9pKfsIfAAAA//+PehfPAAAABklEQVQDAPt5iiKoKZgyAAAAAElFTkSuQmCC" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNiAzNiI+PHJlY3Qgd2lkdGg9IjM2IiBoZWlnaHQ9IjM2IiByeD0iOCIgZmlsbD0iIzI1NjNFQiIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDggOCkgc2NhbGUoMC44MzMzKSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRkZGRkZGIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PGxpbmUgeDE9IjMiIHgyPSIyMSIgeTE9IjIyIiB5Mj0iMjIiLz48bGluZSB4MT0iNiIgeDI9IjYiIHkxPSIxOCIgeTI9IjExIi8+PGxpbmUgeDE9IjEwIiB4Mj0iMTAiIHkxPSIxOCIgeTI9IjExIi8+PGxpbmUgeDE9IjE0IiB4Mj0iMTQiIHkxPSIxOCIgeTI9IjExIi8+PGxpbmUgeDE9IjE4IiB4Mj0iMTgiIHkxPSIxOCIgeTI9IjExIi8+PHBvbHlnb24gcG9pbnRzPSIxMiAyIDIwIDcgNCA3Ii8+PC9nPjwvc3ZnPg==" />
-  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+       PNG 32px (data URI) memastikan logo tab selalu tampil bahkan saat offline. -->
+  <link rel="icon" type="image/png" sizes="64x64" href="data:image/png;base64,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" />
+  <link rel="shortcut icon" type="image/png" href="data:image/png;base64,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" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="TargetBank" />
   <title>TargetBank — Pencatat Keuangan &amp; Target Tabungan</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { darkMode: 'class' };
+  </script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <!-- Animasi: GSAP + ScrollTrigger, Motion, dan scroll halus Lenis (versi dikunci) -->
@@ -21,7 +45,7 @@
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
   <style>
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      font-family: "Inter", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       -webkit-tap-highlight-color: transparent;
     }
     .tabular-nums {
@@ -38,6 +62,415 @@
     .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
     .lenis.lenis-stopped { overflow: hidden; }
     .lenis.lenis-smooth iframe { pointer-events: none; }
+
+    /* =========================================================================
+       OBSIDIAN BENTO — TEMA MALAM (DARK MODE DESIGN SYSTEM)
+       ========================================================================= */
+    html.dark {
+      --bg-canvas: #0b0c0e;
+      --bg-shell: #111317;
+      --bg-card: #17191f;
+      --bg-elevated: #1e2028;
+      --bg-featured: #f4f6fa;
+
+      --border-subtle: rgba(255, 255, 255, 0.07);
+      --border-hover: rgba(255, 255, 255, 0.14);
+
+      --text-primary: #f4f6fa;
+      --text-secondary: #8b909a;
+      --text-muted: #5c616b;
+      --text-on-light: #0f1115;
+
+      --accent-blue: #2563eb;
+      --accent-blue-soft: #3b82f6;
+      --accent-mint: #4ade80;
+      --accent-coral: #f87171;
+      --accent-peach: #fb923c;
+      --accent-amber: #fde047;
+      --accent-periwinkle: #818cf8;
+
+      --radius-shell: 24px;
+      --radius-card: 18px;
+      --radius-pill: 9999px;
+      color-scheme: dark;
+    }
+
+    html.dark, html.dark body {
+      background-color: var(--bg-canvas) !important;
+      color: var(--text-primary) !important;
+    }
+
+    /* Canvas & Shell Surfaces */
+    html.dark .bg-slate-50,
+    html.dark .bg-slate-50\/60 {
+      background-color: var(--bg-canvas) !important;
+    }
+    html.dark .min-h-screen.bg-white {
+      background-color: var(--bg-canvas) !important;
+    }
+    html.dark .ob-sidebar {
+      background-color: var(--bg-shell) !important;
+      border-color: var(--border-subtle) !important;
+    }
+    html.dark .ob-header {
+      background-color: rgba(17, 19, 23, 0.86) !important;
+      border-color: var(--border-subtle) !important;
+    }
+    html.dark .ob-mobile-nav {
+      background-color: rgba(17, 19, 23, 0.94) !important;
+      border-color: var(--border-subtle) !important;
+    }
+
+    /* Standard Dark Bento Cards */
+    html.dark .bg-white {
+      background-color: var(--bg-card) !important;
+    }
+    html.dark .bg-white.rounded-2xl {
+      border-radius: var(--radius-card) !important;
+      background-image: radial-gradient(circle at 100% 0%, rgba(255, 255, 255, 0.025), transparent 55%);
+    }
+    html.dark .bg-slate-100 {
+      background-color: var(--bg-elevated) !important;
+    }
+    html.dark .bg-slate-200 {
+      background-color: rgba(255, 255, 255, 0.12) !important;
+    }
+
+    /* Elevated Modal / Bottom Sheet */
+    html.dark [data-modal] {
+      background-color: rgba(0, 0, 0, 0.72) !important;
+      backdrop-filter: blur(4px);
+    }
+    html.dark [data-modal-panel] {
+      background-color: var(--bg-shell) !important;
+      border: 1px solid var(--border-hover) !important;
+      color: var(--text-primary) !important;
+    }
+
+    /* Subtle Borders & Dividers */
+    html.dark .border-slate-100,
+    html.dark .border-slate-100\/70,
+    html.dark .border-slate-200,
+    html.dark .border-slate-200\/60,
+    html.dark .border-slate-200\/70,
+    html.dark .border-slate-200\/80,
+    html.dark .border-slate-300 {
+      border-color: var(--border-subtle) !important;
+    }
+    html.dark .divide-slate-100 > :not([hidden]) ~ :not([hidden]) {
+      border-color: var(--border-subtle) !important;
+    }
+    html.dark .hover\:border-slate-300:hover,
+    html.dark .hover\:border-blue-300:hover,
+    html.dark .hover\:border-blue-400:hover {
+      border-color: var(--border-hover) !important;
+    }
+
+    /* Typography Hierarchy */
+    html.dark .text-slate-900,
+    html.dark .text-slate-800 {
+      color: var(--text-primary) !important;
+    }
+    html.dark .text-slate-700,
+    html.dark .text-slate-600,
+    html.dark .text-slate-500 {
+      color: var(--text-secondary) !important;
+    }
+    html.dark .text-slate-400,
+    html.dark .text-slate-300 {
+      color: var(--text-muted) !important;
+    }
+    html.dark .hover\:text-slate-900:hover,
+    html.dark .hover\:text-slate-800:hover,
+    html.dark .hover\:text-slate-700:hover {
+      color: var(--text-primary) !important;
+    }
+
+    /* Interactive Hover Surfaces */
+    html.dark .hover\:bg-slate-50:hover,
+    html.dark .hover\:bg-slate-50\/70:hover,
+    html.dark .hover\:bg-slate-100:hover {
+      background-color: var(--bg-elevated) !important;
+    }
+
+    /* Form Inputs & Selects */
+    html.dark input,
+    html.dark select,
+    html.dark textarea {
+      background-color: var(--bg-elevated) !important;
+      border-color: var(--border-subtle) !important;
+      color: var(--text-primary) !important;
+    }
+    html.dark input[type="text"].bg-transparent,
+    html.dark input[type="tel"].bg-transparent,
+    html.dark input.bg-transparent {
+      background-color: transparent !important;
+      border-color: transparent !important;
+    }
+    html.dark input::placeholder,
+    html.dark textarea::placeholder {
+      color: var(--text-muted) !important;
+    }
+    html.dark input:focus,
+    html.dark select:focus,
+    html.dark textarea:focus {
+      border-color: var(--accent-blue-soft) !important;
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2) !important;
+    }
+    html.dark .focus-within\:border-blue-600:focus-within {
+      border-color: var(--accent-blue-soft) !important;
+    }
+
+    /* Obsidian Bento Sidebar Active Route (Solid --bg-featured pill + --text-on-light) */
+    html.dark .ob-sidebar nav button[aria-current="page"] {
+      background-color: var(--bg-featured) !important;
+      color: var(--text-on-light) !important;
+      border-radius: var(--radius-pill) !important;
+      font-weight: 700 !important;
+    }
+    html.dark .ob-sidebar nav button[aria-current="page"] svg {
+      color: var(--text-on-light) !important;
+    }
+    html.dark .ob-sidebar nav button[aria-current="false"] {
+      color: var(--text-secondary) !important;
+      border-radius: var(--radius-pill) !important;
+    }
+    html.dark .ob-sidebar nav button[aria-current="false"]:hover {
+      background-color: var(--bg-elevated) !important;
+      color: var(--text-primary) !important;
+    }
+
+    /* Mobile Bottom Nav Active State */
+    html.dark .ob-mobile-nav button[aria-current="page"] {
+      color: var(--text-primary) !important;
+    }
+    html.dark .ob-mobile-nav button[aria-current="page"] svg {
+      color: var(--accent-blue-soft) !important;
+    }
+    html.dark .ob-mobile-nav button[aria-current="false"] {
+      color: var(--text-muted) !important;
+    }
+
+    /* High-Contrast White Primary CTA Pill (Header + Catat) */
+    html.dark .ob-primary-cta {
+      background-color: var(--bg-featured) !important;
+      color: var(--text-on-light) !important;
+      border-radius: var(--radius-pill) !important;
+    }
+    html.dark .ob-primary-cta:hover {
+      background-color: #ffffff !important;
+    }
+
+    /* Signature Featured Hero KPI Card (1 per dashboard: --bg-featured + --text-on-light) */
+    html.dark [data-hero-kpi] {
+      background-color: var(--bg-featured) !important;
+      color: var(--text-on-light) !important;
+      border-radius: var(--radius-shell) !important;
+      border: 1px solid rgba(255, 255, 255, 0.18) !important;
+      box-shadow: 0 20px 50px -24px rgba(0, 0, 0, 0.75);
+    }
+    html.dark [data-hero-kpi] .text-blue-100,
+    html.dark [data-hero-kpi] .text-blue-200 {
+      color: #5c616b !important;
+    }
+    html.dark [data-hero-kpi] .text-rose-200 {
+      color: #dc2626 !important;
+    }
+    html.dark [data-hero-kpi] .bg-white\/10 {
+      background-color: rgba(15, 17, 21, 0.055) !important;
+      border: 1px solid rgba(15, 17, 21, 0.07);
+    }
+    html.dark [data-hero-kpi] .hover\:bg-white\/10:hover,
+    html.dark [data-hero-kpi] .active\:bg-white\/15:active {
+      background-color: rgba(15, 17, 21, 0.09) !important;
+    }
+    html.dark [data-hero-kpi] .bg-white\/15 {
+      background-color: rgba(37, 99, 235, 0.11) !important;
+      color: var(--accent-blue) !important;
+    }
+    html.dark [data-hero-kpi] .hover\:bg-white\/25:hover {
+      background-color: rgba(37, 99, 235, 0.18) !important;
+    }
+    html.dark [data-hero-kpi] button.bg-white {
+      background-color: var(--accent-blue) !important;
+      color: #ffffff !important;
+      border-radius: 14px !important;
+    }
+    html.dark [data-hero-kpi] button.bg-white:hover {
+      background-color: #1d4ed8 !important;
+    }
+    html.dark [data-hero-kpi] button.bg-white .text-blue-400 {
+      color: rgba(255, 255, 255, 0.75) !important;
+    }
+
+    /* Colored-Cap Status Summary Cards (Masuk / Keluar KPI) */
+    html.dark [data-bento-cap] {
+      padding: 0 !important;
+      overflow: hidden;
+      border-radius: var(--radius-card) !important;
+      border: 1px solid var(--border-subtle) !important;
+      background-color: var(--bg-card) !important;
+    }
+    html.dark [data-bento-cap] .ob-cap-strip {
+      height: 32px;
+      padding: 0 14px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-on-light) !important;
+    }
+    html.dark [data-bento-cap] .ob-cap-strip svg {
+      color: var(--text-on-light) !important;
+    }
+    html.dark [data-bento-cap="mint"] .ob-cap-strip {
+      background-color: var(--accent-mint) !important;
+    }
+    html.dark [data-bento-cap="coral"] .ob-cap-strip {
+      background-color: var(--accent-coral) !important;
+    }
+    html.dark [data-bento-cap] .ob-cap-body {
+      padding: 14px 16px 16px;
+    }
+
+    /* Semantic Accent Washes & Text in Dark Mode */
+    html.dark .bg-blue-50,
+    html.dark .bg-blue-50\/60,
+    html.dark .bg-blue-50\/80,
+    html.dark .bg-blue-50\/90,
+    html.dark .bg-blue-100 {
+      background-color: rgba(59, 130, 246, 0.14) !important;
+    }
+    html.dark .hover\:bg-blue-50:hover,
+    html.dark .hover\:bg-blue-100:hover {
+      background-color: rgba(59, 130, 246, 0.22) !important;
+    }
+    html.dark .border-blue-100,
+    html.dark .border-blue-200 {
+      border-color: rgba(59, 130, 246, 0.28) !important;
+    }
+    html.dark .text-blue-600,
+    html.dark .text-blue-700,
+    html.dark .text-blue-800 {
+      color: var(--accent-blue-soft) !important;
+    }
+
+    html.dark .bg-emerald-50,
+    html.dark .bg-emerald-50\/70 {
+      background-color: rgba(74, 222, 128, 0.12) !important;
+    }
+    html.dark .border-emerald-200\/60,
+    html.dark .border-emerald-200\/70 {
+      border-color: rgba(74, 222, 128, 0.28) !important;
+    }
+    html.dark .text-emerald-600,
+    html.dark .text-emerald-700 {
+      color: var(--accent-mint) !important;
+    }
+
+    html.dark .bg-rose-50,
+    html.dark .bg-rose-50\/70 {
+      background-color: rgba(248, 113, 113, 0.12) !important;
+    }
+    html.dark .hover\:bg-rose-50:hover,
+    html.dark .hover\:bg-rose-100:hover {
+      background-color: rgba(248, 113, 113, 0.2) !important;
+    }
+    html.dark .border-rose-200,
+    html.dark .border-rose-200\/60,
+    html.dark .border-rose-200\/70 {
+      border-color: rgba(248, 113, 113, 0.3) !important;
+    }
+    html.dark .text-rose-600,
+    html.dark .text-rose-700,
+    html.dark .hover\:text-rose-600:hover {
+      color: var(--accent-coral) !important;
+    }
+
+    html.dark .bg-amber-50,
+    html.dark .bg-amber-50\/70,
+    html.dark .bg-amber-100 {
+      background-color: rgba(253, 224, 71, 0.12) !important;
+    }
+    html.dark .hover\:bg-amber-100\/70:hover {
+      background-color: rgba(253, 224, 71, 0.2) !important;
+    }
+    html.dark .border-amber-200\/70 {
+      border-color: rgba(253, 224, 71, 0.28) !important;
+    }
+    html.dark .text-amber-600,
+    html.dark .text-amber-700 {
+      color: var(--accent-amber) !important;
+    }
+
+    html.dark .bg-teal-50,
+    html.dark .bg-teal-50\/70 {
+      background-color: rgba(129, 140, 248, 0.14) !important;
+    }
+    html.dark .border-teal-200\/60,
+    html.dark .border-teal-200\/70 {
+      border-color: rgba(129, 140, 248, 0.3) !important;
+    }
+    html.dark .text-teal-600,
+    html.dark .text-teal-700,
+    html.dark .text-teal-800 {
+      color: var(--accent-periwinkle) !important;
+    }
+
+    /* Segmented Active Pill */
+    html.dark .grid.grid-cols-2.bg-slate-100 button.bg-white {
+      background-color: var(--bg-featured) !important;
+      color: var(--text-on-light) !important;
+    }
+
+    /* Theme Toggle Button */
+    .ob-theme-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 9999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, transform 150ms ease;
+    }
+    html:not(.dark) .ob-theme-btn {
+      background-color: #ffffff;
+      border: 1px solid #e2e8f0;
+      color: #475569;
+    }
+    html:not(.dark) .ob-theme-btn:hover {
+      background-color: #f1f5f9;
+      color: #0f172a;
+    }
+    html.dark .ob-theme-btn {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+    }
+    html.dark .ob-theme-btn:hover {
+      background-color: var(--bg-elevated);
+      border-color: var(--border-hover);
+    }
+
+    /* Animasi modal/sheet CSS murni (aman di Safari, iOS, & PWA tanpa risiko stuck opacity: 0) */
+    @keyframes obFadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes obSheetIn {
+      from { opacity: 0; transform: translateY(16px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    [data-modal] {
+      animation: obFadeIn 0.18s ease-out both;
+    }
+    [data-modal-panel] {
+      animation: obSheetIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      [data-modal], [data-modal-panel] { animation: none; }
+    }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-900 antialiased">
@@ -48,8 +481,12 @@
     import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js';
     import {
       getAuth,
+      GoogleAuthProvider,
       onAuthStateChanged,
       signInWithEmailAndPassword,
+      signInWithPopup,
+      signInWithRedirect,
+      getRedirectResult,
       signOut
     } from 'https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js';
     import {
@@ -58,6 +495,8 @@
       addDoc,
       deleteDoc,
       doc,
+      getDoc,
+      setDoc,
       onSnapshot,
       writeBatch,
       increment
@@ -78,6 +517,22 @@
       appId: "1:345633409072:web:ea243ffd115a55909b45f5",
       measurementId: "G-JN5EPPDVRK"
     };
+
+    // =========================================================================
+    // KONFIGURASI MONETISASI (FREEMIUM + LISENSI PRO SELAMANYA)
+    // Ganti ADMIN_EMAILS dengan email Google/login admin milikmu (samakan juga
+    // dengan daftar email di firestore.rules). Isi PRO_PURCHASE_URL dengan link
+    // Lynk.id / Mayar / WhatsApp penjualanmu.
+    // =========================================================================
+    const ADMIN_EMAILS = ['ahmadabdillah1707@gmail.com'];
+    const PRO_PRICE_LABEL = 'Rp 49.000';
+    const PRO_PURCHASE_URL = 'https://lynk.id/abdillahwebapp/gg969nmp36o1';
+    const SUPPORT_WHATSAPP_NUMBER = '085246071572';
+    const SUPPORT_WHATSAPP_DISPLAY = '0852-4607-1572';
+    const BRAND_LOGO_SRC = 'data:image/png;base64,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';
+    const FREE_MAX_TRANSACTIONS = 15;
+    const FREE_MAX_GOALS = 1;
+    const PRO_TABS = new Set(['calendar', 'simulator', 'reports']);
 
     const isFirebaseConfigured = Boolean(
       firebaseConfig.apiKey &&
@@ -304,7 +759,9 @@
       const box = el.firstElementChild;
       const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
       if (box && window.Motion?.animate && !reduce) {
-        window.Motion.animate(box, { opacity: [0, 1], transform: ['translateY(-8px)', 'none'] }, { duration: 0.3, ease: [0.22, 1, 0.36, 1] });
+        try {
+          window.Motion.animate(box, { opacity: [0, 1], transform: ['translateY(-8px)', 'translateY(0px)'] }, { duration: 0.3, ease: [0.22, 1, 0.36, 1] });
+        } catch (e) {}
       }
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => { el.innerHTML = ''; }, tone === 'success' ? 4000 : 6000);
@@ -338,13 +795,156 @@
     // Isi workspace satu akun: data + posisi tampilan (tab, filter, bulan laporan, dst).
     // Dibuat ulang setiap kali akun keluar/berganti, sehingga data akun sebelumnya
     // tidak pernah ikut tampil di akun berikutnya pada browser yang sama.
+    const OBSIDIAN_CHART_PALETTE = ['#3b82f6', '#818cf8', '#4ade80', '#fb923c', '#fde047', '#f87171', '#8b909a'];
+
+    function isDarkTheme() {
+      return document.documentElement.classList.contains('dark');
+    }
+
+    window.toggleTheme = function() {
+      const nextDark = !isDarkTheme();
+      document.documentElement.classList.toggle('dark', nextDark);
+      try { localStorage.setItem('targetbank_theme', nextDark ? 'dark' : 'light'); } catch (e) {}
+      const meta = document.getElementById('meta-theme-color');
+      if (meta) meta.setAttribute('content', nextDark ? '#0b0c0e' : '#2563EB');
+      render();
+    };
+
+    function renderThemeToggleBtn() {
+      const dark = isDarkTheme();
+      const label = dark ? 'Ganti ke tema terang' : 'Ganti ke tema malam (Obsidian Bento)';
+      return `
+        <button type="button" onclick="toggleTheme()" title="${label}" aria-label="${label}" class="ob-theme-btn shrink-0 active:scale-95">
+          <i data-lucide="${dark ? 'sun' : 'moon'}" class="w-4 h-4"></i>
+        </button>
+      `;
+    }
+
+    // --- PWA: INSTALL APLIKASI (ANDROID, DESKTOP, & PANDUAN iOS) ---
+    let deferredInstallPrompt = null;
+    let iosInstallModalOpen = false;
+
+    function isStandaloneMode() {
+      return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+    }
+
+    function isIosSafari() {
+      return /iphone|ipad|ipod/i.test(navigator.userAgent) && !window.MSStream;
+    }
+
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js').catch(() => {});
+      });
+    }
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      if (typeof render === 'function') render();
+    });
+
+    window.addEventListener('appinstalled', () => {
+      deferredInstallPrompt = null;
+      iosInstallModalOpen = false;
+      if (typeof showToast === 'function') showToast('TargetBank berhasil di-install di perangkatmu.');
+      if (typeof render === 'function') render();
+    });
+
+    window.triggerInstallApp = async function() {
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        try { await deferredInstallPrompt.userChoice; } catch (e) {}
+        deferredInstallPrompt = null;
+        render();
+        return;
+      }
+      if (isIosSafari() && !isStandaloneMode()) {
+        iosInstallModalOpen = true;
+        render();
+      }
+    };
+
+    window.closeIosInstallModal = function() {
+      iosInstallModalOpen = false;
+      render();
+    };
+
+    function renderInstallAppBtn() {
+      if (isStandaloneMode()) return '';
+      if (!deferredInstallPrompt && !isIosSafari()) return '';
+      return `
+        <button type="button" onclick="triggerInstallApp()" title="Install TargetBank di perangkat" aria-label="Install aplikasi" class="h-10 px-3 inline-flex items-center gap-1.5 rounded-full bg-blue-50 text-blue-700 hover:bg-blue-100 text-xs font-semibold shrink-0 active:scale-95 transition">
+          <i data-lucide="download" class="w-3.5 h-3.5"></i>
+          <span class="hidden sm:inline">Install</span>
+        </button>
+      `;
+    }
+
+    function renderIosInstallModal() {
+      return renderSheet('<h3 class="text-lg font-bold">Install TargetBank di iPhone/iPad</h3>', 'closeIosInstallModal', `
+        <div class="space-y-3 text-sm text-slate-600">
+          <p>Safari iOS belum mendukung tombol install otomatis. Ikuti 3 langkah singkat ini:</p>
+          <ol class="space-y-2.5 list-decimal list-inside">
+            <li>Ketuk tombol <strong>Share</strong> (ikon kotak dengan panah ke atas) di bagian bawah Safari.</li>
+            <li>Gulir ke bawah lalu pilih <strong>Add to Home Screen</strong> (Tambahkan ke Layar Utama).</li>
+            <li>Ketuk <strong>Add</strong> (Tambah) di kanan atas. TargetBank akan muncul seperti aplikasi biasa.</li>
+          </ol>
+          <button type="button" onclick="closeIosInstallModal()" class="mt-2 w-full h-11 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold transition">Mengerti</button>
+        </div>
+      `);
+    }
+
+    const TAB_TO_PATH = {
+      dashboard: '/ringkasan',
+      transactions: '/transaksi',
+      goals: '/target',
+      calendar: '/kalender',
+      simulator: '/simulasi',
+      reports: '/laporan',
+      admin: '/admin',
+    };
+    const PATH_TO_TAB = Object.fromEntries(
+      Object.entries(TAB_TO_PATH).map(([tab, path]) => [path, tab])
+    );
+
+    function tabFromPath(pathname) {
+      const clean = (pathname || '/').replace(/\/+$/, '').toLowerCase() || '/';
+      return PATH_TO_TAB[clean] || 'dashboard';
+    }
+
+    function syncUrl(tab, { replace = false } = {}) {
+      if (!location.protocol.startsWith('http')) return;
+      const target = TAB_TO_PATH[tab] || '/ringkasan';
+      if (location.pathname === target) return;
+      const method = replace ? 'replaceState' : 'pushState';
+      history[method]({ tab }, '', target);
+    }
+
+    function resetUrlToRoot() {
+      if (!location.protocol.startsWith('http')) return;
+      if (location.pathname !== '/') history.replaceState(null, '', '/');
+    }
+
     function createWorkspaceState() {
       return {
-        activeTab: 'dashboard',
+        activeTab: tabFromPath(location.pathname),
         transactions: [],
         goals: [],
         txLoaded: false,
         goalsLoaded: false,
+        plan: 'free',
+        proGrantActive: false,
+        licenseCode: '',
+        planLoaded: false,
+        licenseModalOpen: false,
+        licenseModalReason: '',
+        licenseError: '',
+        licenseSubmitting: false,
+        adminLicenses: [],
+        adminLicensesLoaded: false,
+        adminLicenseFilter: 'all',
+        adminCreating: false,
         txType: 'expense',
         txCategory: 'makanan',
         txDate: getTodayISO(),
@@ -388,12 +988,35 @@
 
     let unsubTx = null;
     let unsubGoals = null;
+    let unsubProfile = null;
+    let unsubLicenses = null;
+    let unsubGrant = null;
     let pieChartInstance = null;
     let lineChartInstance = null;
+
+    function isAdminUser() {
+      const email = (state.user?.email || '').trim().toLowerCase();
+      return Boolean(email && ADMIN_EMAILS.some(a => a.trim().toLowerCase() === email));
+    }
+
+    function isProUser() {
+      return Boolean(state.user && (state.plan === 'pro' || state.proGrantActive || isAdminUser()));
+    }
+
+    function normalizeLicenseCode(raw) { return String(raw || '').trim().toUpperCase().replace(/\s+/g, ''); }
+
+    function generateRandomLicenseCode() {
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      const part = (n) => Array.from({ length: n }, () => chars[Math.floor(Math.random() * chars.length)]).join('');
+      return `TB-${part(4)}-${part(4)}`;
+    }
 
     function detachFirestoreListeners() {
       if (unsubTx) { unsubTx(); unsubTx = null; }
       if (unsubGoals) { unsubGoals(); unsubGoals = null; }
+      if (unsubProfile) { unsubProfile(); unsubProfile = null; }
+      if (unsubLicenses) { unsubLicenses(); unsubLicenses = null; }
+      if (unsubGrant) { unsubGrant(); unsubGrant = null; }
     }
 
     // Kosongkan workspace yang sedang tampil (dipanggil saat keluar / ganti akun)
@@ -430,6 +1053,45 @@
       const uid = state.user.uid;
       const isActiveAccount = () => state.user?.uid === uid;
 
+      unsubProfile = onSnapshot(doc(db, 'users', uid), (snap) => {
+        if (!isActiveAccount()) return;
+        const data = snap.exists() ? snap.data() : {};
+        state.plan = data.plan === 'pro' ? 'pro' : 'free';
+        state.licenseCode = data.licenseCode || '';
+        state.planLoaded = true;
+        render();
+      }, () => {
+        if (!isActiveAccount()) return;
+        state.planLoaded = true;
+        render();
+      });
+
+      const userEmailKey = (state.user.email || '').trim().toLowerCase();
+      if (userEmailKey) {
+        unsubGrant = onSnapshot(doc(db, 'pro_grants', userEmailKey), (snap) => {
+          if (!isActiveAccount()) return;
+          state.proGrantActive = Boolean(snap.exists() && snap.data()?.active === true);
+          render();
+        }, () => {
+          if (!isActiveAccount()) return;
+          state.proGrantActive = false;
+        });
+      }
+
+      if (isAdminUser()) {
+        unsubLicenses = onSnapshot(collection(db, 'licenses'), (snap) => {
+          if (!isActiveAccount()) return;
+          const list = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+          list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+          state.adminLicenses = list;
+          state.adminLicensesLoaded = true;
+          render();
+        }, (err) => {
+          if (!isActiveAccount()) return;
+          console.error('Firestore licenses error:', err);
+        });
+      }
+
       unsubTx = onSnapshot(workspaceCollection('transactions'), (snap) => {
         if (!isActiveAccount()) return;
         const items = snap.docs.map(d => ({ id: d.id, ...d.data() }));
@@ -457,8 +1119,19 @@
       });
     }
 
+    const googleProvider = new GoogleAuthProvider();
+    googleProvider.setCustomParameters({ prompt: 'select_account' });
+
     // --- LISTENER STATUS LOGIN FIREBASE ---
     if (auth) {
+      getRedirectResult(auth).catch((err) => {
+        if (err && err.code && !err.code.includes('no-auth-event')) {
+          state.authError = describeAuthError(err, 'Gagal masuk dengan Google.');
+          state.authModalOpen = true;
+          render();
+        }
+      });
+
       onAuthStateChanged(auth, (currentUser) => {
         state.authLoading = false;
         if (currentUser) {
@@ -467,8 +1140,11 @@
           state.user = {
             uid: currentUser.uid,
             name: currentUser.displayName || (currentUser.email || 'Pengguna').split('@')[0],
-            email: currentUser.email || ''
+            email: currentUser.email || '',
+            photoURL: currentUser.photoURL || ''
           };
+          state.authModalOpen = false;
+          syncUrl(state.activeTab, { replace: true });
           subscribeUserData();
         } else {
           resetWorkspace();
@@ -534,9 +1210,11 @@
       if (!db || !state.user) return;
       const txRef = workspaceCollection('transactions');
       const goalsRef = workspaceCollection('savings_goals');
+      const txToSeed = isProUser() ? sampleTx : sampleTx.slice(0, 5);
+      const goalsToSeed = isProUser() ? sampleGoals : sampleGoals.slice(0, FREE_MAX_GOALS);
       await cloudWrite(async () => {
-        for (const item of sampleTx) await addDoc(txRef, item);
-        for (const g of sampleGoals) await addDoc(goalsRef, g);
+        for (const item of txToSeed) await addDoc(txRef, item);
+        for (const g of goalsToSeed) await addDoc(goalsRef, g);
       }, 'Gagal mengisi data contoh');
     };
 
@@ -746,7 +1424,7 @@
     function renderSheet(titleHtml, closeFn, bodyHtml) {
       return `
         <div data-modal onclick="if (event.target === this) ${closeFn}()" class="fixed inset-0 z-50 bg-slate-900/40 flex items-end sm:items-center justify-center sm:p-4">
-          <div data-modal-panel data-lenis-prevent role="dialog" aria-modal="true" class="bg-white w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl px-5 pt-3 sm:p-6 sheet-pad max-h-[92vh] overflow-y-auto overscroll-contain">
+          <div data-modal-panel data-lenis-prevent role="dialog" aria-modal="true" class="relative z-10 bg-white w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl px-5 pt-3 sm:p-6 sheet-pad max-h-[92vh] overflow-y-auto overscroll-contain shadow-2xl">
             <div class="w-10 h-1 bg-slate-200 rounded-full mx-auto mb-4 sm:hidden"></div>
             <div class="flex items-start justify-between gap-3 mb-4">
               <div class="min-w-0">${titleHtml}</div>
@@ -790,6 +1468,18 @@
       }
       if (code.includes('unauthorized-domain')) {
         return 'Domain ini belum diizinkan. Tambahkan di Firebase Console > Authentication > Settings > Authorized domains.';
+      }
+      if (code.includes('popup-closed-by-user')) {
+        return 'Jendela login Google ditutup sebelum selesai.';
+      }
+      if (code.includes('cancelled-popup-request')) {
+        return 'Permintaan login Google sebelumnya dibatalkan. Silakan coba lagi.';
+      }
+      if (code.includes('popup-blocked')) {
+        return 'Popup diblokir browser. Izinkan popup atau coba lagi.';
+      }
+      if (code.includes('account-exists-with-different-credential')) {
+        return 'Email ini sudah terdaftar dengan metode Email & Kata Sandi. Silakan masuk dengan email tersebut.';
       }
       if (code.includes('operation-not-supported-in-this-environment')) {
         return 'Login tidak didukung saat file dibuka langsung (file://). Jalankan lewat server lokal, misalnya: npx serve';
@@ -869,16 +1559,188 @@
       }
     };
 
+    window.signInWithGoogle = async function() {
+      state.authError = '';
+      if (!auth) {
+        state.authError = 'Firebase belum terhubung. Periksa firebaseConfig di index.html lalu muat ulang halaman.';
+        renderAuthKeepingInputs();
+        return;
+      }
+      state.authGoogleSubmitting = true;
+      renderAuthKeepingInputs();
+      try {
+        await signInWithPopup(auth, googleProvider);
+        state.authModalOpen = false;
+      } catch (err) {
+        const code = err?.code || '';
+        if (location.protocol.startsWith('http') && (code.includes('popup-blocked') || code.includes('operation-not-supported-in-this-environment'))) {
+          try {
+            await signInWithRedirect(auth, googleProvider);
+            return;
+          } catch (redirErr) {
+            state.authError = describeAuthError(redirErr, 'Gagal masuk dengan Google.');
+          }
+        } else {
+          state.authError = describeAuthError(err, 'Gagal masuk dengan Google.');
+        }
+      } finally {
+        state.authGoogleSubmitting = false;
+        renderAuthKeepingInputs();
+      }
+    };
+
     window.logoutUser = async function() {
+      resetUrlToRoot();
       resetWorkspace();
       if (auth) await signOut(auth);
     };
 
-    // --- EVENT HANDLERS TRANSAKSI & TARGET ---
-    window.setActiveTab = function(tab) {
-      state.activeTab = tab;
+    // --- LISENSI PRO & PANEL ADMIN ---
+    window.openLicenseModal = function(reason = '') {
+      state.licenseModalReason = reason || '';
+      state.licenseError = '';
+      state.licenseModalOpen = true;
       render();
     };
+
+    window.closeLicenseModal = function() {
+      state.licenseModalOpen = false;
+      state.licenseError = '';
+      render();
+    };
+
+    window.handleRedeemLicense = async function(e) {
+      e.preventDefault();
+      if (!db || !state.user) return;
+      const input = document.getElementById('license-code-input');
+      const code = normalizeLicenseCode(input?.value);
+      if (!code || code.length < 6) {
+        state.licenseError = 'Masukkan kode lisensi yang valid (contoh: TB-8K4M-9X2P).';
+        renderKeepingInputs(['license-code-input']);
+        return;
+      }
+      state.licenseSubmitting = true;
+      state.licenseError = '';
+      renderKeepingInputs(['license-code-input']);
+      try {
+        const licRef = doc(db, 'licenses', code);
+        const snap = await getDoc(licRef);
+        if (!snap.exists()) {
+          state.licenseError = 'Kode lisensi tidak ditemukan. Periksa kembali penulisan kodenya.';
+          return;
+        }
+        const data = snap.data();
+        if (data.status !== 'unused') {
+          state.licenseError = 'Kode lisensi ini sudah pernah digunakan oleh akun lain.';
+          return;
+        }
+        const now = Date.now();
+        const batch = writeBatch(db);
+        batch.update(licRef, {
+          status: 'used',
+          usedBy: state.user.uid,
+          usedByEmail: state.user.email || '',
+          usedAt: now
+        });
+        batch.set(doc(db, 'users', state.user.uid), {
+          plan: 'pro',
+          licenseCode: code,
+          activatedAt: now,
+          email: state.user.email || ''
+        }, { merge: true });
+        await batch.commit();
+        state.plan = 'pro';
+        state.licenseCode = code;
+        state.licenseModalOpen = false;
+        state.licenseModalReason = '';
+        showToast('TargetBank Pro berhasil diaktifkan selamanya!', 'success');
+      } catch (err) {
+        console.error('Redeem license error:', err);
+        state.licenseError = describeFirestoreError(err);
+      } finally {
+        state.licenseSubmitting = false;
+        renderKeepingInputs(['license-code-input']);
+      }
+    };
+
+    window.handleCreateLicenses = async function(e) {
+      e.preventDefault();
+      if (!db || !isAdminUser()) return;
+      const count = Math.min(20, Math.max(1, Number(document.getElementById('admin-lic-count')?.value) || 1));
+      const note = (document.getElementById('admin-lic-note')?.value || '').trim();
+      state.adminCreating = true;
+      render();
+      try {
+        const now = Date.now();
+        const createdCodes = [];
+        const batch = writeBatch(db);
+        for (let i = 0; i < count; i++) {
+          const code = generateRandomLicenseCode();
+          createdCodes.push(code);
+          batch.set(doc(db, 'licenses', code), {
+            code,
+            status: 'unused',
+            note,
+            createdAt: now + i,
+            createdBy: state.user.email || '',
+            usedBy: null,
+            usedByEmail: null,
+            usedAt: null
+          });
+        }
+        await batch.commit();
+        if (count === 1 && navigator.clipboard?.writeText) { try { await navigator.clipboard.writeText(createdCodes[0]); } catch (e) {} }
+        showToast(count === 1 ? `Kode ${createdCodes[0]} dibuat & disalin.` : `${count} kode lisensi baru berhasil dibuat.`, 'success');
+      } catch (err) {
+        console.error('Create license error:', err);
+        showToast(`Gagal membuat kode: ${describeFirestoreError(err)}`);
+      } finally {
+        state.adminCreating = false;
+        render();
+      }
+    };
+
+    window.copyLicenseCode = async function(code) {
+      try {
+        await navigator.clipboard.writeText(code);
+        showToast(`Kode ${code} disalin ke clipboard.`, 'success');
+      } catch (err) {
+        showToast(`Salin manual: ${code}`, 'success');
+      }
+    };
+
+    window.deleteUnusedLicense = async function(code) {
+      if (!db || !isAdminUser()) return;
+      await cloudWrite(() => deleteDoc(doc(db, 'licenses', code)), 'Gagal menghapus kode lisensi');
+    };
+
+    window.setAdminLicenseFilter = function(filter) {
+      state.adminLicenseFilter = filter;
+      render();
+    };
+
+    window.copySupportWhatsApp = async function() {
+      try {
+        await navigator.clipboard.writeText(SUPPORT_WHATSAPP_NUMBER);
+        showToast(`Nomor WhatsApp bantuan (${SUPPORT_WHATSAPP_DISPLAY}) disalin.`, 'success');
+      } catch (err) {
+        showToast(`WhatsApp Bantuan: ${SUPPORT_WHATSAPP_DISPLAY}`, 'success');
+      }
+    };
+
+    // --- EVENT HANDLERS TRANSAKSI & TARGET ---
+    window.setActiveTab = function(tab, options) {
+      const safeTab = tab === 'admin' && !isAdminUser() ? 'dashboard' : tab;
+      state.activeTab = safeTab;
+      syncUrl(safeTab, tab !== safeTab ? { replace: true } : options);
+      render();
+    };
+
+    window.addEventListener('popstate', () => {
+      const next = tabFromPath(location.pathname);
+      state.activeTab = next === 'admin' && !isAdminUser() ? 'dashboard' : next;
+      if (state.user) render();
+    });
 
     // render() mengganti seluruh innerHTML, jadi isian form yang sedang diketik
     // perlu disimpan dulu lalu dikembalikan setelah render.
@@ -1046,6 +1908,11 @@
 
     window.handleCashSubmit = async function(e) {
       e.preventDefault();
+      if (!isProUser() && state.transactions.length >= FREE_MAX_TRANSACTIONS) {
+        state.cashModalOpen = false;
+        openLicenseModal(`Batas akun Gratis (${FREE_MAX_TRANSACTIONS} transaksi) tercapai. Aktifkan TargetBank Pro untuk mencatat transaksi tanpa batas.`);
+        return;
+      }
       const amount = parseNominalInput(document.getElementById('cash-nominal').value);
       if (amount <= 0) return;
       const withdraw = state.cashDirection === 'withdraw';
@@ -1123,6 +1990,11 @@
     // tambah saldo target secara atomik (keduanya tersimpan, atau keduanya batal).
     // Dipakai oleh form pengeluaran maupun tombol Setor di kartu target.
     async function transferToGoal(goal, amount, { date = getTodayISO(), note = '', account = 'atm' } = {}) {
+      if (!isProUser() && state.transactions.length >= FREE_MAX_TRANSACTIONS) {
+        state.depositGoalId = null;
+        openLicenseModal(`Batas akun Gratis (${FREE_MAX_TRANSACTIONS} transaksi) tercapai. Aktifkan TargetBank Pro untuk mencatat transaksi tanpa batas.`);
+        return;
+      }
       const tx = {
         type: 'expense',
         account: account === 'cash' ? 'cash' : 'atm',
@@ -1173,6 +2045,13 @@
       const date = document.getElementById(`${prefix}-date`).value || getTodayISO();
       const noteInput = document.getElementById(`${prefix}-note`).value.trim();
       const account = source === 'modal' ? state.modalTxAccount : state.txAccount;
+
+      // Batas transaksi akun Gratis (Freemium)
+      if (!isProUser() && state.transactions.length >= FREE_MAX_TRANSACTIONS) {
+        if (source === 'modal') { state.isQuickModalOpen = false; exitAddBalanceMode(); }
+        openLicenseModal(`Batas akun Gratis (${FREE_MAX_TRANSACTIONS} transaksi) tercapai. Aktifkan TargetBank Pro untuk mencatat transaksi tanpa batas.`);
+        return;
+      }
 
       // Saldo tidak boleh minus
       if (type === 'expense' && amount > accountBalance(account)) {
@@ -1237,6 +2116,10 @@
 
     window.handleSaveGoal = async function(e) {
       e.preventDefault();
+      if (!isProUser() && state.goals.length >= FREE_MAX_GOALS) {
+        openLicenseModal(`Akun Gratis maksimal ${FREE_MAX_GOALS} target tabungan. Aktifkan TargetBank Pro untuk membuat target tanpa batas.`);
+        return;
+      }
       const title = document.getElementById('goal-title').value.trim();
       const targetAmount = parseNominalInput(document.getElementById('goal-target').value);
       const currentAmount = parseNominalInput(document.getElementById('goal-current').value);
@@ -1269,6 +2152,7 @@
     window.openNewGoal = function() {
       state.goalFormOpen = true;
       state.activeTab = 'goals';
+      syncUrl('goals');
       render();
     };
 
@@ -1277,6 +2161,7 @@
       state.goalDraft = { target: state.simTarget, current: state.simCurrent, deadline: state.simDeadline };
       state.goalFormOpen = true;
       state.activeTab = 'goals';
+      syncUrl('goals');
       render();
     };
 
@@ -1422,6 +2307,7 @@
       state.filterCategory = 'all';
       state.searchQuery = '';
       state.activeTab = 'transactions';
+      syncUrl('transactions');
       render();
     };
 
@@ -1740,12 +2626,17 @@
             map[t.category] = (map[t.category] || 0) + (Number(t.amount) || 0);
           });
 
+        const dark = isDarkTheme();
         const entries = Object.entries(map)
           .map(([catId, val]) => {
             const meta = getCategoryMeta('expense', catId);
             return { label: meta.label, value: val, color: meta.color };
           })
-          .sort((a, b) => b.value - a.value);
+          .sort((a, b) => b.value - a.value)
+          .map((e, idx) => ({
+            ...e,
+            color: dark ? OBSIDIAN_CHART_PALETTE[idx % OBSIDIAN_CHART_PALETTE.length] : e.color
+          }));
 
         if (entries.length > 0) {
           pieChartInstance = new Chart(pieCanvas, {
@@ -1756,16 +2647,23 @@
                 data: entries.map(e => e.value),
                 backgroundColor: entries.map(e => e.color),
                 borderWidth: 2,
-                borderColor: '#FFFFFF'
+                borderColor: dark ? '#17191f' : '#FFFFFF'
               }]
             },
             options: {
               responsive: true,
               maintainAspectRatio: false,
-              cutout: '62%',
+              cutout: dark ? '68%' : '62%',
               plugins: {
                 legend: { display: false },
                 tooltip: {
+                  backgroundColor: dark ? '#1e2028' : '#0f172a',
+                  titleColor: '#f4f6fa',
+                  bodyColor: '#f4f6fa',
+                  borderColor: dark ? 'rgba(255,255,255,0.14)' : 'transparent',
+                  borderWidth: dark ? 1 : 0,
+                  padding: 10,
+                  cornerRadius: 10,
                   callbacks: { label: ctx => ` ${ctx.label}: ${formatRupiah(ctx.parsed)}` }
                 }
               }
@@ -1810,6 +2708,7 @@
           return lastCarry + goalFactor;
         });
 
+        const dark = isDarkTheme();
         lineChartInstance = new Chart(lineCanvas, {
           type: 'line',
           data: {
@@ -1817,8 +2716,8 @@
             datasets: [{
               label: 'Total Tabungan & Saldo',
               data: points,
-              borderColor: '#2563EB',
-              backgroundColor: '#2563EB',
+              borderColor: dark ? '#3b82f6' : '#2563EB',
+              backgroundColor: dark ? '#3b82f6' : '#2563EB',
               borderWidth: 2.5,
               pointRadius: 4,
               pointHoverRadius: 6,
@@ -1831,15 +2730,24 @@
             maintainAspectRatio: false,
             plugins: {
               legend: { display: false },
-              tooltip: { callbacks: { label: ctx => ` ${formatRupiah(ctx.parsed.y)}` } }
+              tooltip: {
+                backgroundColor: dark ? '#1e2028' : '#0f172a',
+                titleColor: '#f4f6fa',
+                bodyColor: '#f4f6fa',
+                borderColor: dark ? 'rgba(255,255,255,0.14)' : 'transparent',
+                borderWidth: dark ? 1 : 0,
+                padding: 10,
+                cornerRadius: 10,
+                callbacks: { label: ctx => ` ${formatRupiah(ctx.parsed.y)}` }
+              }
             },
             scales: {
-              x: { grid: { display: false }, ticks: { color: '#64748B', font: { size: 12 } } },
+              x: { grid: { display: false }, ticks: { color: dark ? '#8b909a' : '#64748B', font: { size: 12 } } },
               y: {
                 border: { display: false },
-                grid: { color: '#E2E8F0' },
+                grid: { color: dark ? 'rgba(255,255,255,0.05)' : '#E2E8F0' },
                 ticks: {
-                  color: '#64748B',
+                  color: dark ? '#8b909a' : '#64748B',
                   font: { size: 12 },
                   callback: v => new Intl.NumberFormat('id-ID', { notation: 'compact', maximumFractionDigits: 1 }).format(v)
                 }
@@ -1856,12 +2764,14 @@
         <div class="min-h-screen bg-white text-slate-900 flex flex-col">
           <header class="w-full max-w-5xl mx-auto px-5 h-16 flex items-center justify-between">
             <div class="flex items-center gap-2.5">
-              <div class="w-8 h-8 rounded-lg bg-blue-600 flex items-center justify-center text-white">
-                <i data-lucide="landmark" class="w-4 h-4"></i>
-              </div>
+              <img src="${BRAND_LOGO_SRC}" alt="Logo TargetBank" class="w-8 h-8 rounded-lg object-cover shrink-0" />
               <span class="font-extrabold text-lg tracking-tight">Target<span class="text-blue-600">Bank</span></span>
             </div>
-            <button onclick="openAuthModal()" class="h-10 px-4 rounded-xl text-sm font-semibold text-blue-600 hover:bg-blue-50 transition">Masuk</button>
+            <div class="flex items-center gap-2">
+              ${renderInstallAppBtn()}
+              ${renderThemeToggleBtn()}
+              <button onclick="openAuthModal()" class="h-10 px-4 rounded-xl text-sm font-semibold text-blue-600 hover:bg-blue-50 transition">Masuk</button>
+            </div>
           </header>
 
           <main class="flex-1">
@@ -1879,7 +2789,7 @@
               </div>
 
               <div data-anim="enter" class="max-w-sm w-full mx-auto lg:mr-0" aria-hidden="true">
-                <div class="rounded-3xl bg-blue-600 text-white p-6">
+                <div data-hero-kpi class="rounded-3xl bg-blue-600 text-white p-6">
                   <p class="text-sm text-blue-100">Total Saldo</p>
                   <p class="mt-1 text-3xl font-extrabold tracking-tight tabular-nums">Rp 14.850.000</p>
                   <div class="mt-5 grid grid-cols-2 gap-2">
@@ -1918,10 +2828,37 @@
             </section>
           </main>
 
-          ${state.authModalOpen ? renderSheet(`<h3 class="text-xl font-bold">Masuk</h3>`, 'closeAuthModal', `
+          <footer class="border-t border-slate-100 bg-white">
+            <div class="max-w-5xl mx-auto px-5 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+              <p class="flex items-center gap-1.5 text-center sm:text-left">
+                <i data-lucide="shield-check" class="w-4 h-4 text-emerald-600 shrink-0"></i>
+                <span>Privasi terjaga: data keuangan disimpan terpisah per akun Google.</span>
+              </p>
+              <button type="button" onclick="copySupportWhatsApp()" class="h-9 px-3.5 rounded-full bg-emerald-50 hover:bg-emerald-100 border border-emerald-200/70 text-emerald-700 font-semibold inline-flex items-center gap-1.5 shrink-0 transition">
+                <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>Bantuan WhatsApp: ${SUPPORT_WHATSAPP_DISPLAY}
+              </button>
+            </div>
+          </footer>
+
+          ${iosInstallModalOpen ? renderIosInstallModal() : ''}
+          ${state.authModalOpen ? renderSheet(`<h3 class="text-xl font-bold">Masuk atau Daftar</h3>`, 'closeAuthModal', `
             ${state.authError ? `
               <div class="mb-4 px-3.5 py-3 rounded-xl bg-rose-50 text-rose-700 text-sm">${escapeHTML(state.authError)}</div>
             ` : ''}
+            <button type="button" onclick="signInWithGoogle()" ${state.authGoogleSubmitting || state.authSubmitting ? 'disabled' : ''} class="w-full h-12 px-4 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 hover:border-slate-300 active:scale-[0.98] text-slate-800 font-semibold text-sm inline-flex items-center justify-center gap-2.5 transition disabled:opacity-60">
+              <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.2-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
+                <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/>
+                <path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"/>
+                <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
+              </svg>
+              <span>${state.authGoogleSubmitting ? 'Menghubungkan ke Google...' : 'Lanjutkan dengan Google'}</span>
+            </button>
+            <div class="my-4 flex items-center gap-3">
+              <div class="h-px flex-1 bg-slate-200"></div>
+              <span class="text-xs text-slate-400">atau dengan email</span>
+              <div class="h-px flex-1 bg-slate-200"></div>
+            </div>
             <form onsubmit="handleAuthForm(event)" class="space-y-4">
               <div>
                 <label for="auth-email" class="${UI.label}">Email</label>
@@ -1951,11 +2888,11 @@
                   <i data-lucide="arrow-big-up" class="w-3.5 h-3.5"></i><span>Caps Lock aktif</span>
                 </p>
               </div>
-              <button type="submit" ${state.authSubmitting ? 'disabled' : ''} class="${UI.btn} w-full disabled:opacity-60">
-                ${state.authSubmitting ? 'Memproses...' : 'Masuk'}
+              <button type="submit" ${state.authSubmitting || state.authGoogleSubmitting ? 'disabled' : ''} class="${UI.btn} w-full disabled:opacity-60">
+                ${state.authSubmitting ? 'Memproses...' : 'Masuk dengan Email'}
               </button>
             </form>
-            <p class="mt-4 text-center text-xs text-slate-400">Akun dibuat oleh admin.</p>
+            <p class="mt-4 text-center text-xs text-slate-400">Pengguna baru otomatis terdaftar saat masuk dengan akun Google.</p>
           `) : ''}
         </div>
       `;
@@ -2424,18 +3361,184 @@
       `;
     }
 
+    // --- TAMPILAN UPGRADE PRO, MODAL LISENSI, & PANEL ADMIN ---
+    function renderProPaywall(featureName, description) {
+      return `
+        <section data-anim="enter" class="${UI.card} p-6 sm:p-8 max-w-xl mx-auto text-center space-y-5">
+          <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 inline-flex items-center justify-center mx-auto">
+            <i data-lucide="crown" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-50 text-amber-700 text-xs font-bold uppercase tracking-wider">Fitur TargetBank Pro</span>
+            <h2 class="mt-3 text-xl sm:text-2xl font-bold">Buka ${escapeHTML(featureName)} &amp; Akses Penuh</h2>
+            <p class="mt-1.5 text-sm text-slate-500">${escapeHTML(description)}</p>
+          </div>
+          <ul class="text-left text-sm space-y-2.5 bg-slate-50 rounded-2xl p-4 border border-slate-200/70">
+            <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0"></i><span>Transaksi &amp; target tabungan <strong>tanpa batas</strong></span></li>
+            <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0"></i><span><strong>Kalender 12 Bulan</strong>, <strong>Simulasi Target</strong>, &amp; <strong>Laporan Grafik</strong></span></li>
+            <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0"></i><span><strong>Sekali bayar (${PRO_PRICE_LABEL})</strong>, aktif selamanya di akun Google-mu</span></li>
+          </ul>
+          <div class="flex flex-col sm:flex-row gap-2.5">
+            <button type="button" onclick="openLicenseModal()" class="${UI.btn} flex-1">
+              <i data-lucide="key-round" class="w-4 h-4"></i>Aktifkan Kode Lisensi
+            </button>
+            ${PRO_PURCHASE_URL ? `
+              <a href="${escapeHTML(PRO_PURCHASE_URL)}" target="_blank" rel="noopener noreferrer" class="${UI.btnSoft} flex-1">
+                <i data-lucide="shopping-bag" class="w-4 h-4"></i>Beli Lisensi (${PRO_PRICE_LABEL})
+              </a>
+            ` : ''}
+          </div>
+        </section>
+      `;
+    }
+
+    function renderLicenseModal() {
+      return renderSheet('<h3 class="text-lg font-bold flex items-center gap-2"><i data-lucide="crown" class="w-5 h-5 text-amber-600"></i>Aktifkan TargetBank Pro</h3>', 'closeLicenseModal', `
+        <div class="space-y-4">
+          ${state.licenseModalReason ? `
+            <div class="px-3.5 py-3 rounded-xl bg-amber-50 border border-amber-200/70 text-amber-700 text-sm">${escapeHTML(state.licenseModalReason)}</div>
+          ` : `
+            <p class="text-sm text-slate-500">Beli lewat Lynk.id memakai email <strong>${escapeHTML(state.user?.email || '')}</strong> agar Pro aktif otomatis, atau masukkan kode lisensi (${PRO_PRICE_LABEL}) di bawah.</p>
+          `}
+          ${state.licenseError ? `
+            <div class="px-3.5 py-3 rounded-xl bg-rose-50 text-rose-700 text-sm">${escapeHTML(state.licenseError)}</div>
+          ` : ''}
+          <form onsubmit="handleRedeemLicense(event)" class="space-y-3">
+            <div>
+              <label for="license-code-input" class="${UI.label}">Kode Lisensi</label>
+              <input id="license-code-input" type="text" required placeholder="TB-XXXX-XXXX" autocomplete="off" class="${UI.field} uppercase font-mono tracking-wider" />
+            </div>
+            <button type="submit" ${state.licenseSubmitting ? 'disabled' : ''} class="${UI.btn} w-full disabled:opacity-60">
+              <i data-lucide="sparkles" class="w-4 h-4"></i>${state.licenseSubmitting ? 'Memverifikasi...' : 'Aktifkan Pro Sekarang'}
+            </button>
+          </form>
+          ${PRO_PURCHASE_URL ? `
+            <div class="pt-3 border-t border-slate-100 text-center space-y-2">
+              <p class="text-xs text-slate-400">Belum punya kode lisensi?</p>
+              <a href="${escapeHTML(PRO_PURCHASE_URL)}" target="_blank" rel="noopener noreferrer" class="${UI.btnSoft} w-full">
+                <i data-lucide="shopping-bag" class="w-4 h-4"></i>Beli Kode Lisensi (${PRO_PRICE_LABEL})
+              </a>
+              <button type="button" onclick="copySupportWhatsApp()" class="inline-flex items-center justify-center gap-1.5 text-xs font-medium text-emerald-600 hover:underline pt-1">
+                <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>Butuh bantuan? WhatsApp ${SUPPORT_WHATSAPP_DISPLAY}
+              </button>
+            </div>
+          ` : `
+            <div class="pt-3 border-t border-slate-100 text-center">
+              <button type="button" onclick="copySupportWhatsApp()" class="inline-flex items-center justify-center gap-1.5 text-xs font-semibold text-emerald-600 hover:underline">
+                <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>Hubungi Bantuan WhatsApp (${SUPPORT_WHATSAPP_DISPLAY})
+              </button>
+            </div>
+          `}
+        </div>
+      `);
+    }
+
+    function renderAdminLicensesTab() {
+      const all = state.adminLicenses || [];
+      const unused = all.filter(l => l.status === 'unused');
+      const used = all.filter(l => l.status === 'used');
+      const shown = state.adminLicenseFilter === 'unused' ? unused : state.adminLicenseFilter === 'used' ? used : all;
+      return `
+        <div class="space-y-4">
+          <section data-anim="enter" class="grid grid-cols-3 gap-3">
+            <div class="${UI.card} p-4">
+              <p class="text-xs text-slate-500">Total Kode</p>
+              <p class="mt-1 text-2xl font-bold tabular-nums">${all.length}</p>
+            </div>
+            <div data-bento-cap="mint" class="${UI.card} p-4">
+              <span class="ob-cap-strip flex items-center gap-1.5 text-xs text-slate-500"><i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-600"></i>Tersedia</span>
+              <div class="ob-cap-body"><p class="mt-1 text-2xl font-bold tabular-nums">${unused.length}</p></div>
+            </div>
+            <div data-bento-cap="coral" class="${UI.card} p-4">
+              <span class="ob-cap-strip flex items-center gap-1.5 text-xs text-slate-500"><i data-lucide="user-check" class="w-3.5 h-3.5 text-blue-600"></i>Terpakai</span>
+              <div class="ob-cap-body"><p class="mt-1 text-2xl font-bold tabular-nums">${used.length}</p></div>
+            </div>
+          </section>
+
+          <section data-anim="enter" class="${UI.card} p-4 sm:p-5">
+            <h2 class="font-semibold mb-3">Buat Kode Lisensi Baru</h2>
+            <form onsubmit="handleCreateLicenses(event)" class="grid sm:grid-cols-12 gap-3 items-end">
+              <div class="sm:col-span-3">
+                <label for="admin-lic-count" class="${UI.label}">Jumlah</label>
+                <select id="admin-lic-count" class="${UI.field}">
+                  <option value="1">1 kode</option>
+                  <option value="5">5 kode</option>
+                  <option value="10">10 kode</option>
+                </select>
+              </div>
+              <div class="sm:col-span-6">
+                <label for="admin-lic-note" class="${UI.label}">Catatan (opsional)</label>
+                <input id="admin-lic-note" type="text" placeholder="Mis. Pembeli WA / Batch Lynk.id" class="${UI.field}" />
+              </div>
+              <div class="sm:col-span-3">
+                <button type="submit" ${state.adminCreating ? 'disabled' : ''} class="${UI.btn} w-full disabled:opacity-60">
+                  <i data-lucide="plus" class="w-4 h-4"></i>${state.adminCreating ? 'Membuat...' : 'Generate'}
+                </button>
+              </div>
+            </form>
+          </section>
+
+          <section data-anim="enter" class="${UI.card} p-4 sm:p-5 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h2 class="font-semibold">Daftar Kode Lisensi</h2>
+              <div class="flex items-center gap-1.5">
+                ${[['all', 'Semua'], ['unused', 'Tersedia'], ['used', 'Terpakai']].map(([val, label]) => `
+                  <button type="button" onclick="setAdminLicenseFilter('${val}')" class="h-8 px-3 rounded-full text-xs font-semibold transition ${state.adminLicenseFilter === val ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">${label}</button>
+                `).join('')}
+              </div>
+            </div>
+            ${shown.length === 0 ? `
+              <p class="py-10 text-center text-sm text-slate-400">Belum ada kode lisensi pada filter ini.</p>
+            ` : `
+              <div class="divide-y divide-slate-100">
+                ${shown.map(lic => `
+                  <div class="py-3 flex items-center justify-between gap-3">
+                    <div class="min-w-0">
+                      <div class="flex items-center gap-2 flex-wrap">
+                        <code class="text-sm font-bold font-mono tracking-wider">${escapeHTML(lic.code || lic.id)}</code>
+                        <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold ${lic.status === 'unused' ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-slate-500'}">${lic.status === 'unused' ? 'Tersedia' : 'Terpakai'}</span>
+                      </div>
+                      <p class="mt-0.5 text-xs text-slate-500 truncate">
+                        ${lic.status === 'used' ? `Dipakai oleh ${escapeHTML(lic.usedByEmail || lic.usedBy || '-')}` : (lic.note ? escapeHTML(lic.note) : 'Siap dikirim ke pembeli')}
+                      </p>
+                    </div>
+                    <div class="flex items-center gap-1 shrink-0">
+                      <button type="button" onclick="copyLicenseCode('${escapeHTML(lic.code || lic.id)}')" title="Salin kode" class="h-9 px-3 rounded-xl bg-slate-100 hover:bg-blue-50 text-slate-700 hover:text-blue-700 text-xs font-semibold inline-flex items-center gap-1.5 transition">
+                        <i data-lucide="copy" class="w-3.5 h-3.5"></i>Salin
+                      </button>
+                      ${lic.status === 'unused' ? `
+                        <button type="button" onclick="deleteUnusedLicense('${escapeHTML(lic.code || lic.id)}')" title="Hapus kode" class="w-9 h-9 inline-flex items-center justify-center rounded-xl text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition">
+                          <i data-lucide="trash-2" class="w-4 h-4"></i>
+                        </button>
+                      ` : ''}
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            `}
+          </section>
+        </div>
+      `;
+    }
+
     // --- RENDER APLIKASI (SETELAH MASUK) ---
     function renderApp() {
       const summary = getSummary();
+      const isPro = isProUser();
+      const isAdmin = isAdminUser();
+      if (state.activeTab === 'admin' && !isAdmin) {
+        state.activeTab = 'dashboard';
+        syncUrl('dashboard', { replace: true });
+      }
       const navItems = [
         { id: 'dashboard', label: 'Beranda', icon: 'layout-dashboard' },
         { id: 'transactions', label: 'Transaksi', icon: 'receipt' },
         { id: 'goals', label: 'Target', icon: 'target' },
-        { id: 'calendar', label: 'Kalender', icon: 'calendar-days' },
-        { id: 'simulator', label: 'Simulasi', icon: 'calculator' },
-        { id: 'reports', label: 'Laporan', icon: 'pie-chart' }
+        { id: 'calendar', label: 'Kalender', icon: 'calendar-days', pro: true },
+        { id: 'simulator', label: 'Simulasi', icon: 'calculator', pro: true },
+        { id: 'reports', label: 'Laporan', icon: 'pie-chart', pro: true }
       ];
-      const pageTitle = navItems.find(n => n.id === state.activeTab)?.label || 'Beranda';
+      const pageTitle = state.activeTab === 'admin' && isAdmin ? 'Admin Lisensi' : (navItems.find(n => n.id === state.activeTab)?.label || 'Beranda');
 
       const filteredTx = state.transactions.filter(tx => {
         if (state.filterType !== 'all' && tx.type !== state.filterType) return false;
@@ -2462,9 +3565,14 @@
       state.transactions.filter(t => t.type === 'expense').forEach(t => {
         expenseMap[t.category] = (expenseMap[t.category] || 0) + (Number(t.amount) || 0);
       });
+      const darkTheme = isDarkTheme();
       const expensePieList = Object.entries(expenseMap)
         .map(([catId, value]) => ({ ...getCategoryMeta('expense', catId), value }))
-        .sort((a, b) => b.value - a.value);
+        .sort((a, b) => b.value - a.value)
+        .map((item, idx) => ({
+          ...item,
+          color: darkTheme ? OBSIDIAN_CHART_PALETTE[idx % OBSIDIAN_CHART_PALETTE.length] : item.color
+        }));
 
       const depositGoal = state.goals.find(g => g.id === state.depositGoalId);
 
@@ -2486,11 +3594,9 @@
       return `
         <div class="min-h-screen bg-slate-50 text-slate-900 md:pl-60">
           <!-- SIDEBAR (DESKTOP) -->
-          <aside class="hidden md:flex w-60 flex-col fixed inset-y-0 left-0 bg-white border-r border-slate-200/80 z-20">
+          <aside class="ob-sidebar hidden md:flex w-60 flex-col fixed inset-y-0 left-0 bg-white border-r border-slate-200/80 z-20">
             <div class="h-16 px-5 flex items-center gap-2.5">
-              <div class="w-8 h-8 rounded-lg bg-blue-600 flex items-center justify-center text-white">
-                <i data-lucide="landmark" class="w-4 h-4"></i>
-              </div>
+              <img src="${BRAND_LOGO_SRC}" alt="Logo TargetBank" class="w-8 h-8 rounded-lg object-cover shrink-0" />
               <span class="font-extrabold text-lg tracking-tight">Target<span class="text-blue-600">Bank</span></span>
             </div>
 
@@ -2502,11 +3608,31 @@
                     active ? 'bg-blue-50 text-blue-700' : 'text-slate-500 hover:bg-slate-100 hover:text-slate-900'
                   }">
                     <i data-lucide="${item.icon}" class="w-5 h-5"></i>
-                    <span>${item.label}</span>
+                    <span class="flex-1 text-left">${item.label}</span>
+                    ${item.pro && !isPro ? '<span class="px-1.5 py-0.5 rounded-md bg-amber-50 text-amber-700 text-[10px] font-bold">PRO</span>' : ''}
                   </button>
                 `;
               }).join('')}
+              ${isAdmin ? `
+                <div class="pt-2 mt-2 border-t border-slate-100">
+                  <button onclick="setActiveTab('admin')" aria-current="${state.activeTab === 'admin' ? 'page' : 'false'}" class="w-full h-11 flex items-center gap-3 px-3 rounded-xl text-sm font-medium transition ${
+                    state.activeTab === 'admin' ? 'bg-blue-50 text-blue-700' : 'text-slate-500 hover:bg-slate-100 hover:text-slate-900'
+                  }">
+                    <i data-lucide="key-round" class="w-5 h-5"></i>
+                    <span>Admin Lisensi</span>
+                  </button>
+                </div>
+              ` : ''}
             </nav>
+
+            ${!isPro ? `
+              <div class="px-3 pb-2">
+                <button type="button" onclick="openLicenseModal()" class="w-full p-3 rounded-2xl bg-amber-50 hover:bg-amber-100/70 border border-amber-200/70 text-left transition">
+                  <span class="flex items-center gap-1.5 text-xs font-bold text-amber-700"><i data-lucide="crown" class="w-3.5 h-3.5"></i>Upgrade ke Pro</span>
+                  <span class="block mt-0.5 text-[11px] text-slate-600">Gratis: ${state.transactions.length}/${FREE_MAX_TRANSACTIONS} transaksi · ${state.goals.length}/${FREE_MAX_GOALS} target</span>
+                </button>
+              </div>
+            ` : ''}
 
             <div class="p-3 border-t border-slate-200/80 flex items-center gap-2.5">
               <div class="w-9 h-9 rounded-full bg-blue-600 text-white font-semibold flex items-center justify-center text-sm shrink-0">
@@ -2525,10 +3651,10 @@
           </aside>
 
           <div class="flex flex-col min-w-0 min-h-screen">
-            <header class="sticky top-0 z-20 bg-slate-50/85 backdrop-blur-md border-b border-slate-200/60">
+            <header class="ob-header sticky top-0 z-20 bg-slate-50/85 backdrop-blur-md border-b border-slate-200/60">
               <div class="max-w-5xl mx-auto h-14 md:h-16 px-4 md:px-6 flex items-center justify-between gap-3">
                 <h1 class="text-lg font-bold tracking-tight">${pageTitle}</h1>
-                <div class="flex items-center gap-1.5 min-w-0">
+                <div class="flex items-center gap-2 min-w-0">
                   ${state.activeTab !== 'dashboard' && state.transactions.length > 0 ? `
                     <button onclick="setActiveTab('dashboard')" title="Total saldo · ATM ${formatRupiah(summary.atm.balance)} · Tunai ${formatRupiah(summary.cash.balance)}" class="min-w-0 h-10 px-3 inline-flex items-center gap-1.5 rounded-full bg-white border border-slate-200 text-xs font-semibold tabular-nums ${summary.totalBalance < 0 ? 'text-rose-600' : 'text-slate-700'}">
                       <i data-lucide="wallet" class="w-3.5 h-3.5 text-blue-600 shrink-0"></i>
@@ -2540,7 +3666,20 @@
                       <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>Isi Contoh
                     </button>
                   ` : ''}
-                  <button onclick="openQuickModal()" class="hidden md:inline-flex h-10 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold items-center gap-1.5 transition">
+                  ${!isPro ? `
+                    <button type="button" onclick="openLicenseModal()" title="Aktifkan TargetBank Pro" class="h-10 px-3 inline-flex items-center gap-1.5 rounded-full bg-amber-50 hover:bg-amber-100/70 border border-amber-200/70 text-amber-700 text-xs font-bold shrink-0 transition">
+                      <i data-lucide="crown" class="w-3.5 h-3.5"></i><span>Pro</span>
+                    </button>
+                  ` : isAdmin ? `
+                    <button type="button" onclick="setActiveTab('admin')" title="Admin Lisensi" class="md:hidden h-10 w-10 inline-flex items-center justify-center rounded-full bg-amber-50 text-amber-700 shrink-0 transition">
+                      <i data-lucide="key-round" class="w-4 h-4"></i>
+                    </button>
+                  ` : `
+                    <span class="hidden sm:inline-flex items-center gap-1 h-8 px-2.5 rounded-full bg-emerald-50 text-emerald-700 text-[11px] font-bold shrink-0"><i data-lucide="crown" class="w-3 h-3"></i>PRO</span>
+                  `}
+                  ${renderInstallAppBtn()}
+                  ${renderThemeToggleBtn()}
+                  <button onclick="openQuickModal()" class="ob-primary-cta hidden md:inline-flex h-10 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold items-center gap-1.5 transition">
                     <i data-lucide="plus" class="w-4 h-4"></i>Catat
                   </button>
                   <button onclick="logoutUser()" title="Keluar" aria-label="Keluar" class="md:hidden w-10 h-10 inline-flex items-center justify-center rounded-xl text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition">
@@ -2554,7 +3693,7 @@
               ${state.activeTab === 'dashboard' ? `
                 <div class="grid lg:grid-cols-12 gap-4 lg:gap-5 items-start">
                   <div class="lg:col-span-7 space-y-4">
-                    <section data-anim="enter" class="rounded-3xl bg-blue-600 text-white p-5 sm:p-6">
+                    <section data-anim="enter" data-hero-kpi class="rounded-3xl bg-blue-600 text-white p-5 sm:p-6">
                       <p class="text-sm text-blue-100">Total Saldo</p>
                       <p class="mt-1 text-3xl sm:text-4xl font-extrabold tracking-tight tabular-nums ${summary.totalBalance < 0 ? 'text-rose-200' : ''}" data-num="${summary.totalBalance}" data-num-key="total">${formatRupiah(summary.totalBalance)}</p>
 
@@ -2585,14 +3724,16 @@
 
                     <section data-anim="enter" class="grid grid-cols-2 gap-3">
                       ${[
-                        ['Masuk', 'arrow-up-right', 'text-blue-600', summary.monthIncome, 'month-in'],
-                        ['Keluar', 'arrow-down-right', 'text-slate-400', summary.monthExpense, 'month-out']
-                      ].map(([label, icon, color, value, key]) => `
-                        <div class="${UI.card} p-4 min-w-0">
-                          <span class="flex items-center gap-1.5 text-xs text-slate-500">
+                        ['Masuk', 'arrow-up-right', 'text-blue-600', summary.monthIncome, 'month-in', 'mint'],
+                        ['Keluar', 'arrow-down-right', 'text-slate-400', summary.monthExpense, 'month-out', 'coral']
+                      ].map(([label, icon, color, value, key, cap]) => `
+                        <div data-bento-cap="${cap}" class="${UI.card} p-4 min-w-0">
+                          <span class="ob-cap-strip flex items-center gap-1.5 text-xs text-slate-500">
                             <i data-lucide="${icon}" class="w-3.5 h-3.5 ${color}"></i>${label} bulan ini
                           </span>
-                          <p class="mt-1 text-lg sm:text-xl font-bold tabular-nums truncate" data-num="${value}" data-num-key="${key}">${formatRupiah(value)}</p>
+                          <div class="ob-cap-body">
+                            <p class="mt-1 text-lg sm:text-xl font-bold tabular-nums truncate" data-num="${value}" data-num-key="${key}">${formatRupiah(value)}</p>
+                          </div>
                         </div>
                       `).join('')}
                     </section>
@@ -2784,7 +3925,7 @@
                 </div>
               ` : ''}
 
-              ${state.activeTab === 'simulator' ? `
+              ${state.activeTab === 'simulator' ? (!isPro ? renderProPaywall('Simulasi Target', 'Hitung otomatis setoran harian, mingguan, dan bulanan untuk mencapai target tabunganmu.') : `
                 <div class="grid lg:grid-cols-2 gap-4 items-start">
                   <section data-anim="enter" class="${UI.card} p-5 space-y-4">
                     ${[['sim-target', 'Target', state.simTarget], ['sim-current', 'Sudah terkumpul', state.simCurrent]].map(([id, label, value]) => `
@@ -2824,9 +3965,9 @@
                     </button>
                   </section>
                 </div>
-              ` : ''}
+              `) : ''}
 
-              ${state.activeTab === 'reports' ? `
+              ${state.activeTab === 'reports' ? (!isPro ? renderProPaywall('Laporan & Grafik', 'Lihat grafik pengeluaran per kategori, tren saldo 6 bulan, bulan paling hemat, dan kartu ringkasan siap bagikan.') : `
                 <div class="space-y-4">
                   ${thriftiest ? `
                     <button data-anim="enter" onclick="selectReportMonth('${thriftiest.ym}', true)" class="w-full flex items-center gap-3 p-4 rounded-2xl bg-amber-50 hover:bg-amber-100/70 text-left transition">
@@ -2934,13 +4075,14 @@
                     </section>
                   </div>
                 </div>
-              ` : ''}
-              ${state.activeTab === 'calendar' ? renderTransactionCalendarTab(summary) : ''}
+              `) : ''}
+              ${state.activeTab === 'calendar' ? (!isPro ? renderProPaywall('Kalender 12 Bulan', 'Pantau arus masuk-keluar harian dan rekap 1 sampai 12 bulan penuh dalam satu tampilan kalender.') : renderTransactionCalendarTab(summary)) : ''}
+              ${state.activeTab === 'admin' && isAdmin ? renderAdminLicensesTab() : ''}
             </main>
           </div>
 
           <!-- NAVIGASI BAWAH (HP) -->
-          <nav class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white/90 backdrop-blur-md border-t border-slate-200/70 nav-safe" aria-label="Navigasi utama">
+          <nav class="ob-mobile-nav md:hidden fixed bottom-0 inset-x-0 z-30 bg-white/90 backdrop-blur-md border-t border-slate-200/70 nav-safe" aria-label="Navigasi utama">
             <div class="h-16 px-1 flex items-center">
               ${navItems.slice(0, 3).map(navBtn).join('')}
               <div class="w-16 shrink-0 flex justify-center">
@@ -2952,6 +4094,8 @@
             </div>
           </nav>
 
+          ${iosInstallModalOpen ? renderIosInstallModal() : ''}
+          ${state.licenseModalOpen ? renderLicenseModal() : ''}
           ${state.isQuickModalOpen ? renderSheet(`<h3 class="text-lg font-bold">${
             state.addBalanceMode && state.modalTxType === 'income' ? `Tambah Saldo ${ACCOUNTS[state.modalTxAccount].short}` : 'Catat'
           }</h3>`, 'closeQuickModal', renderTxForm('modal', summary)) : ''}
@@ -3067,7 +4211,9 @@
     }
 
     function currentModalKey() {
+      if (iosInstallModalOpen) return 'ios-install';
       if (!state.user) return state.authModalOpen ? 'auth' : '';
+      if (state.licenseModalOpen) return 'license';
       if (state.isQuickModalOpen) return 'quick';
       if (state.cashModalOpen) return 'cash';
       if (state.depositGoalId) return `deposit:${state.depositGoalId}`;
@@ -3116,18 +4262,7 @@
 
       if (ready) animateNumbers();
 
-      // Motion: popup muncul dari bawah (HP) / sedikit membesar (desktop)
-      if (hasMotion && modalKey && modalKey !== lastModalKey) {
-        const backdrop = document.querySelector('[data-modal]');
-        const panel = document.querySelector('[data-modal-panel]');
-        if (backdrop) window.Motion.animate(backdrop, { opacity: [0, 1] }, { duration: 0.2 });
-        if (panel) {
-          window.Motion.animate(panel, {
-            opacity: [0, 1],
-            transform: [window.innerWidth < 640 ? 'translateY(40px)' : 'translateY(12px) scale(0.98)', 'none']
-          }, { duration: 0.35, ease: EASE_OUT });
-        }
-      }
+      // Animasi popup kini memakai CSS @keyframes (obFadeIn/obSheetIn) agar tidak pernah macet di opacity: 0
       lastModalKey = modalKey;
 
       // Elemen lama sudah diganti render(), jadi pemicu scroll lamanya dibuang
