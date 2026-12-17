@@ -495,8 +495,6 @@
       addDoc,
       deleteDoc,
       doc,
-      getDoc,
-      setDoc,
       onSnapshot,
       writeBatch,
       increment
@@ -518,21 +516,9 @@
       measurementId: "G-JN5EPPDVRK"
     };
 
-    // =========================================================================
-    // KONFIGURASI MONETISASI (FREEMIUM + LISENSI PRO SELAMANYA)
-    // Ganti ADMIN_EMAILS dengan email Google/login admin milikmu (samakan juga
-    // dengan daftar email di firestore.rules). Isi PRO_PURCHASE_URL dengan link
-    // Lynk.id / Mayar / WhatsApp penjualanmu.
-    // =========================================================================
-    const ADMIN_EMAILS = ['ahmadabdillah1707@gmail.com'];
-    const PRO_PRICE_LABEL = 'Rp 49.000';
-    const PRO_PURCHASE_URL = 'https://lynk.id/abdillahwebapp/gg969nmp36o1';
     const SUPPORT_WHATSAPP_NUMBER = '085246071572';
     const SUPPORT_WHATSAPP_DISPLAY = '0852-4607-1572';
     const BRAND_LOGO_SRC = 'data:image/png;base64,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';
-    const FREE_MAX_TRANSACTIONS = 15;
-    const FREE_MAX_GOALS = 1;
-    const PRO_TABS = new Set(['calendar', 'simulator', 'reports']);
 
     const isFirebaseConfigured = Boolean(
       firebaseConfig.apiKey &&
@@ -902,7 +888,6 @@
       calendar: '/kalender',
       simulator: '/simulasi',
       reports: '/laporan',
-      admin: '/admin',
     };
     const PATH_TO_TAB = Object.fromEntries(
       Object.entries(TAB_TO_PATH).map(([tab, path]) => [path, tab])
@@ -933,18 +918,6 @@
         goals: [],
         txLoaded: false,
         goalsLoaded: false,
-        plan: 'free',
-        proGrantActive: false,
-        licenseCode: '',
-        planLoaded: false,
-        licenseModalOpen: false,
-        licenseModalReason: '',
-        licenseError: '',
-        licenseSubmitting: false,
-        adminLicenses: [],
-        adminLicensesLoaded: false,
-        adminLicenseFilter: 'all',
-        adminCreating: false,
         txType: 'expense',
         txCategory: 'makanan',
         txDate: getTodayISO(),
@@ -988,35 +961,12 @@
 
     let unsubTx = null;
     let unsubGoals = null;
-    let unsubProfile = null;
-    let unsubLicenses = null;
-    let unsubGrant = null;
     let pieChartInstance = null;
     let lineChartInstance = null;
-
-    function isAdminUser() {
-      const email = (state.user?.email || '').trim().toLowerCase();
-      return Boolean(email && ADMIN_EMAILS.some(a => a.trim().toLowerCase() === email));
-    }
-
-    function isProUser() {
-      return Boolean(state.user && (state.plan === 'pro' || state.proGrantActive || isAdminUser()));
-    }
-
-    function normalizeLicenseCode(raw) { return String(raw || '').trim().toUpperCase().replace(/\s+/g, ''); }
-
-    function generateRandomLicenseCode() {
-      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-      const part = (n) => Array.from({ length: n }, () => chars[Math.floor(Math.random() * chars.length)]).join('');
-      return `TB-${part(4)}-${part(4)}`;
-    }
 
     function detachFirestoreListeners() {
       if (unsubTx) { unsubTx(); unsubTx = null; }
       if (unsubGoals) { unsubGoals(); unsubGoals = null; }
-      if (unsubProfile) { unsubProfile(); unsubProfile = null; }
-      if (unsubLicenses) { unsubLicenses(); unsubLicenses = null; }
-      if (unsubGrant) { unsubGrant(); unsubGrant = null; }
     }
 
     // Kosongkan workspace yang sedang tampil (dipanggil saat keluar / ganti akun)
@@ -1052,45 +1002,6 @@
       // Snapshot yang datang terlambat dari akun sebelumnya diabaikan
       const uid = state.user.uid;
       const isActiveAccount = () => state.user?.uid === uid;
-
-      unsubProfile = onSnapshot(doc(db, 'users', uid), (snap) => {
-        if (!isActiveAccount()) return;
-        const data = snap.exists() ? snap.data() : {};
-        state.plan = data.plan === 'pro' ? 'pro' : 'free';
-        state.licenseCode = data.licenseCode || '';
-        state.planLoaded = true;
-        render();
-      }, () => {
-        if (!isActiveAccount()) return;
-        state.planLoaded = true;
-        render();
-      });
-
-      const userEmailKey = (state.user.email || '').trim().toLowerCase();
-      if (userEmailKey) {
-        unsubGrant = onSnapshot(doc(db, 'pro_grants', userEmailKey), (snap) => {
-          if (!isActiveAccount()) return;
-          state.proGrantActive = Boolean(snap.exists() && snap.data()?.active === true);
-          render();
-        }, () => {
-          if (!isActiveAccount()) return;
-          state.proGrantActive = false;
-        });
-      }
-
-      if (isAdminUser()) {
-        unsubLicenses = onSnapshot(collection(db, 'licenses'), (snap) => {
-          if (!isActiveAccount()) return;
-          const list = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-          list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-          state.adminLicenses = list;
-          state.adminLicensesLoaded = true;
-          render();
-        }, (err) => {
-          if (!isActiveAccount()) return;
-          console.error('Firestore licenses error:', err);
-        });
-      }
 
       unsubTx = onSnapshot(workspaceCollection('transactions'), (snap) => {
         if (!isActiveAccount()) return;
@@ -1210,11 +1121,9 @@
       if (!db || !state.user) return;
       const txRef = workspaceCollection('transactions');
       const goalsRef = workspaceCollection('savings_goals');
-      const txToSeed = isProUser() ? sampleTx : sampleTx.slice(0, 5);
-      const goalsToSeed = isProUser() ? sampleGoals : sampleGoals.slice(0, FREE_MAX_GOALS);
       await cloudWrite(async () => {
-        for (const item of txToSeed) await addDoc(txRef, item);
-        for (const g of goalsToSeed) await addDoc(goalsRef, g);
+        for (const item of sampleTx) await addDoc(txRef, item);
+        for (const g of sampleGoals) await addDoc(goalsRef, g);
       }, 'Gagal mengisi data contoh');
     };
 
@@ -1595,130 +1504,6 @@
       if (auth) await signOut(auth);
     };
 
-    // --- LISENSI PRO & PANEL ADMIN ---
-    window.openLicenseModal = function(reason = '') {
-      state.licenseModalReason = reason || '';
-      state.licenseError = '';
-      state.licenseModalOpen = true;
-      render();
-    };
-
-    window.closeLicenseModal = function() {
-      state.licenseModalOpen = false;
-      state.licenseError = '';
-      render();
-    };
-
-    window.handleRedeemLicense = async function(e) {
-      e.preventDefault();
-      if (!db || !state.user) return;
-      const input = document.getElementById('license-code-input');
-      const code = normalizeLicenseCode(input?.value);
-      if (!code || code.length < 6) {
-        state.licenseError = 'Masukkan kode lisensi yang valid (contoh: TB-8K4M-9X2P).';
-        renderKeepingInputs(['license-code-input']);
-        return;
-      }
-      state.licenseSubmitting = true;
-      state.licenseError = '';
-      renderKeepingInputs(['license-code-input']);
-      try {
-        const licRef = doc(db, 'licenses', code);
-        const snap = await getDoc(licRef);
-        if (!snap.exists()) {
-          state.licenseError = 'Kode lisensi tidak ditemukan. Periksa kembali penulisan kodenya.';
-          return;
-        }
-        const data = snap.data();
-        if (data.status !== 'unused') {
-          state.licenseError = 'Kode lisensi ini sudah pernah digunakan oleh akun lain.';
-          return;
-        }
-        const now = Date.now();
-        const batch = writeBatch(db);
-        batch.update(licRef, {
-          status: 'used',
-          usedBy: state.user.uid,
-          usedByEmail: state.user.email || '',
-          usedAt: now
-        });
-        batch.set(doc(db, 'users', state.user.uid), {
-          plan: 'pro',
-          licenseCode: code,
-          activatedAt: now,
-          email: state.user.email || ''
-        }, { merge: true });
-        await batch.commit();
-        state.plan = 'pro';
-        state.licenseCode = code;
-        state.licenseModalOpen = false;
-        state.licenseModalReason = '';
-        showToast('TargetBank Pro berhasil diaktifkan selamanya!', 'success');
-      } catch (err) {
-        console.error('Redeem license error:', err);
-        state.licenseError = describeFirestoreError(err);
-      } finally {
-        state.licenseSubmitting = false;
-        renderKeepingInputs(['license-code-input']);
-      }
-    };
-
-    window.handleCreateLicenses = async function(e) {
-      e.preventDefault();
-      if (!db || !isAdminUser()) return;
-      const count = Math.min(20, Math.max(1, Number(document.getElementById('admin-lic-count')?.value) || 1));
-      const note = (document.getElementById('admin-lic-note')?.value || '').trim();
-      state.adminCreating = true;
-      render();
-      try {
-        const now = Date.now();
-        const createdCodes = [];
-        const batch = writeBatch(db);
-        for (let i = 0; i < count; i++) {
-          const code = generateRandomLicenseCode();
-          createdCodes.push(code);
-          batch.set(doc(db, 'licenses', code), {
-            code,
-            status: 'unused',
-            note,
-            createdAt: now + i,
-            createdBy: state.user.email || '',
-            usedBy: null,
-            usedByEmail: null,
-            usedAt: null
-          });
-        }
-        await batch.commit();
-        if (count === 1 && navigator.clipboard?.writeText) { try { await navigator.clipboard.writeText(createdCodes[0]); } catch (e) {} }
-        showToast(count === 1 ? `Kode ${createdCodes[0]} dibuat & disalin.` : `${count} kode lisensi baru berhasil dibuat.`, 'success');
-      } catch (err) {
-        console.error('Create license error:', err);
-        showToast(`Gagal membuat kode: ${describeFirestoreError(err)}`);
-      } finally {
-        state.adminCreating = false;
-        render();
-      }
-    };
-
-    window.copyLicenseCode = async function(code) {
-      try {
-        await navigator.clipboard.writeText(code);
-        showToast(`Kode ${code} disalin ke clipboard.`, 'success');
-      } catch (err) {
-        showToast(`Salin manual: ${code}`, 'success');
-      }
-    };
-
-    window.deleteUnusedLicense = async function(code) {
-      if (!db || !isAdminUser()) return;
-      await cloudWrite(() => deleteDoc(doc(db, 'licenses', code)), 'Gagal menghapus kode lisensi');
-    };
-
-    window.setAdminLicenseFilter = function(filter) {
-      state.adminLicenseFilter = filter;
-      render();
-    };
-
     window.copySupportWhatsApp = async function() {
       try {
         await navigator.clipboard.writeText(SUPPORT_WHATSAPP_NUMBER);
@@ -1730,15 +1515,13 @@
 
     // --- EVENT HANDLERS TRANSAKSI & TARGET ---
     window.setActiveTab = function(tab, options) {
-      const safeTab = tab === 'admin' && !isAdminUser() ? 'dashboard' : tab;
-      state.activeTab = safeTab;
-      syncUrl(safeTab, tab !== safeTab ? { replace: true } : options);
+      state.activeTab = tab;
+      syncUrl(tab, options);
       render();
     };
 
     window.addEventListener('popstate', () => {
-      const next = tabFromPath(location.pathname);
-      state.activeTab = next === 'admin' && !isAdminUser() ? 'dashboard' : next;
+      state.activeTab = tabFromPath(location.pathname);
       if (state.user) render();
     });
 
@@ -1908,11 +1691,6 @@
 
     window.handleCashSubmit = async function(e) {
       e.preventDefault();
-      if (!isProUser() && state.transactions.length >= FREE_MAX_TRANSACTIONS) {
-        state.cashModalOpen = false;
-        openLicenseModal(`Batas akun Gratis (${FREE_MAX_TRANSACTIONS} transaksi) tercapai. Aktifkan TargetBank Pro untuk mencatat transaksi tanpa batas.`);
-        return;
-      }
       const amount = parseNominalInput(document.getElementById('cash-nominal').value);
       if (amount <= 0) return;
       const withdraw = state.cashDirection === 'withdraw';
@@ -1990,11 +1768,6 @@
     // tambah saldo target secara atomik (keduanya tersimpan, atau keduanya batal).
     // Dipakai oleh form pengeluaran maupun tombol Setor di kartu target.
     async function transferToGoal(goal, amount, { date = getTodayISO(), note = '', account = 'atm' } = {}) {
-      if (!isProUser() && state.transactions.length >= FREE_MAX_TRANSACTIONS) {
-        state.depositGoalId = null;
-        openLicenseModal(`Batas akun Gratis (${FREE_MAX_TRANSACTIONS} transaksi) tercapai. Aktifkan TargetBank Pro untuk mencatat transaksi tanpa batas.`);
-        return;
-      }
       const tx = {
         type: 'expense',
         account: account === 'cash' ? 'cash' : 'atm',
@@ -2045,13 +1818,6 @@
       const date = document.getElementById(`${prefix}-date`).value || getTodayISO();
       const noteInput = document.getElementById(`${prefix}-note`).value.trim();
       const account = source === 'modal' ? state.modalTxAccount : state.txAccount;
-
-      // Batas transaksi akun Gratis (Freemium)
-      if (!isProUser() && state.transactions.length >= FREE_MAX_TRANSACTIONS) {
-        if (source === 'modal') { state.isQuickModalOpen = false; exitAddBalanceMode(); }
-        openLicenseModal(`Batas akun Gratis (${FREE_MAX_TRANSACTIONS} transaksi) tercapai. Aktifkan TargetBank Pro untuk mencatat transaksi tanpa batas.`);
-        return;
-      }
 
       // Saldo tidak boleh minus
       if (type === 'expense' && amount > accountBalance(account)) {
@@ -2116,10 +1882,6 @@
 
     window.handleSaveGoal = async function(e) {
       e.preventDefault();
-      if (!isProUser() && state.goals.length >= FREE_MAX_GOALS) {
-        openLicenseModal(`Akun Gratis maksimal ${FREE_MAX_GOALS} target tabungan. Aktifkan TargetBank Pro untuk membuat target tanpa batas.`);
-        return;
-      }
       const title = document.getElementById('goal-title').value.trim();
       const targetAmount = parseNominalInput(document.getElementById('goal-target').value);
       const currentAmount = parseNominalInput(document.getElementById('goal-current').value);
@@ -3361,184 +3123,18 @@
       `;
     }
 
-    // --- TAMPILAN UPGRADE PRO, MODAL LISENSI, & PANEL ADMIN ---
-    function renderProPaywall(featureName, description) {
-      return `
-        <section data-anim="enter" class="${UI.card} p-6 sm:p-8 max-w-xl mx-auto text-center space-y-5">
-          <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 inline-flex items-center justify-center mx-auto">
-            <i data-lucide="crown" class="w-6 h-6"></i>
-          </div>
-          <div>
-            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-50 text-amber-700 text-xs font-bold uppercase tracking-wider">Fitur TargetBank Pro</span>
-            <h2 class="mt-3 text-xl sm:text-2xl font-bold">Buka ${escapeHTML(featureName)} &amp; Akses Penuh</h2>
-            <p class="mt-1.5 text-sm text-slate-500">${escapeHTML(description)}</p>
-          </div>
-          <ul class="text-left text-sm space-y-2.5 bg-slate-50 rounded-2xl p-4 border border-slate-200/70">
-            <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0"></i><span>Transaksi &amp; target tabungan <strong>tanpa batas</strong></span></li>
-            <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0"></i><span><strong>Kalender 12 Bulan</strong>, <strong>Simulasi Target</strong>, &amp; <strong>Laporan Grafik</strong></span></li>
-            <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0"></i><span><strong>Sekali bayar (${PRO_PRICE_LABEL})</strong>, aktif selamanya di akun Google-mu</span></li>
-          </ul>
-          <div class="flex flex-col sm:flex-row gap-2.5">
-            <button type="button" onclick="openLicenseModal()" class="${UI.btn} flex-1">
-              <i data-lucide="key-round" class="w-4 h-4"></i>Aktifkan Kode Lisensi
-            </button>
-            ${PRO_PURCHASE_URL ? `
-              <a href="${escapeHTML(PRO_PURCHASE_URL)}" target="_blank" rel="noopener noreferrer" class="${UI.btnSoft} flex-1">
-                <i data-lucide="shopping-bag" class="w-4 h-4"></i>Beli Lisensi (${PRO_PRICE_LABEL})
-              </a>
-            ` : ''}
-          </div>
-        </section>
-      `;
-    }
-
-    function renderLicenseModal() {
-      return renderSheet('<h3 class="text-lg font-bold flex items-center gap-2"><i data-lucide="crown" class="w-5 h-5 text-amber-600"></i>Aktifkan TargetBank Pro</h3>', 'closeLicenseModal', `
-        <div class="space-y-4">
-          ${state.licenseModalReason ? `
-            <div class="px-3.5 py-3 rounded-xl bg-amber-50 border border-amber-200/70 text-amber-700 text-sm">${escapeHTML(state.licenseModalReason)}</div>
-          ` : `
-            <p class="text-sm text-slate-500">Beli lewat Lynk.id memakai email <strong>${escapeHTML(state.user?.email || '')}</strong> agar Pro aktif otomatis, atau masukkan kode lisensi (${PRO_PRICE_LABEL}) di bawah.</p>
-          `}
-          ${state.licenseError ? `
-            <div class="px-3.5 py-3 rounded-xl bg-rose-50 text-rose-700 text-sm">${escapeHTML(state.licenseError)}</div>
-          ` : ''}
-          <form onsubmit="handleRedeemLicense(event)" class="space-y-3">
-            <div>
-              <label for="license-code-input" class="${UI.label}">Kode Lisensi</label>
-              <input id="license-code-input" type="text" required placeholder="TB-XXXX-XXXX" autocomplete="off" class="${UI.field} uppercase font-mono tracking-wider" />
-            </div>
-            <button type="submit" ${state.licenseSubmitting ? 'disabled' : ''} class="${UI.btn} w-full disabled:opacity-60">
-              <i data-lucide="sparkles" class="w-4 h-4"></i>${state.licenseSubmitting ? 'Memverifikasi...' : 'Aktifkan Pro Sekarang'}
-            </button>
-          </form>
-          ${PRO_PURCHASE_URL ? `
-            <div class="pt-3 border-t border-slate-100 text-center space-y-2">
-              <p class="text-xs text-slate-400">Belum punya kode lisensi?</p>
-              <a href="${escapeHTML(PRO_PURCHASE_URL)}" target="_blank" rel="noopener noreferrer" class="${UI.btnSoft} w-full">
-                <i data-lucide="shopping-bag" class="w-4 h-4"></i>Beli Kode Lisensi (${PRO_PRICE_LABEL})
-              </a>
-              <button type="button" onclick="copySupportWhatsApp()" class="inline-flex items-center justify-center gap-1.5 text-xs font-medium text-emerald-600 hover:underline pt-1">
-                <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>Butuh bantuan? WhatsApp ${SUPPORT_WHATSAPP_DISPLAY}
-              </button>
-            </div>
-          ` : `
-            <div class="pt-3 border-t border-slate-100 text-center">
-              <button type="button" onclick="copySupportWhatsApp()" class="inline-flex items-center justify-center gap-1.5 text-xs font-semibold text-emerald-600 hover:underline">
-                <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>Hubungi Bantuan WhatsApp (${SUPPORT_WHATSAPP_DISPLAY})
-              </button>
-            </div>
-          `}
-        </div>
-      `);
-    }
-
-    function renderAdminLicensesTab() {
-      const all = state.adminLicenses || [];
-      const unused = all.filter(l => l.status === 'unused');
-      const used = all.filter(l => l.status === 'used');
-      const shown = state.adminLicenseFilter === 'unused' ? unused : state.adminLicenseFilter === 'used' ? used : all;
-      return `
-        <div class="space-y-4">
-          <section data-anim="enter" class="grid grid-cols-3 gap-3">
-            <div class="${UI.card} p-4">
-              <p class="text-xs text-slate-500">Total Kode</p>
-              <p class="mt-1 text-2xl font-bold tabular-nums">${all.length}</p>
-            </div>
-            <div data-bento-cap="mint" class="${UI.card} p-4">
-              <span class="ob-cap-strip flex items-center gap-1.5 text-xs text-slate-500"><i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-600"></i>Tersedia</span>
-              <div class="ob-cap-body"><p class="mt-1 text-2xl font-bold tabular-nums">${unused.length}</p></div>
-            </div>
-            <div data-bento-cap="coral" class="${UI.card} p-4">
-              <span class="ob-cap-strip flex items-center gap-1.5 text-xs text-slate-500"><i data-lucide="user-check" class="w-3.5 h-3.5 text-blue-600"></i>Terpakai</span>
-              <div class="ob-cap-body"><p class="mt-1 text-2xl font-bold tabular-nums">${used.length}</p></div>
-            </div>
-          </section>
-
-          <section data-anim="enter" class="${UI.card} p-4 sm:p-5">
-            <h2 class="font-semibold mb-3">Buat Kode Lisensi Baru</h2>
-            <form onsubmit="handleCreateLicenses(event)" class="grid sm:grid-cols-12 gap-3 items-end">
-              <div class="sm:col-span-3">
-                <label for="admin-lic-count" class="${UI.label}">Jumlah</label>
-                <select id="admin-lic-count" class="${UI.field}">
-                  <option value="1">1 kode</option>
-                  <option value="5">5 kode</option>
-                  <option value="10">10 kode</option>
-                </select>
-              </div>
-              <div class="sm:col-span-6">
-                <label for="admin-lic-note" class="${UI.label}">Catatan (opsional)</label>
-                <input id="admin-lic-note" type="text" placeholder="Mis. Pembeli WA / Batch Lynk.id" class="${UI.field}" />
-              </div>
-              <div class="sm:col-span-3">
-                <button type="submit" ${state.adminCreating ? 'disabled' : ''} class="${UI.btn} w-full disabled:opacity-60">
-                  <i data-lucide="plus" class="w-4 h-4"></i>${state.adminCreating ? 'Membuat...' : 'Generate'}
-                </button>
-              </div>
-            </form>
-          </section>
-
-          <section data-anim="enter" class="${UI.card} p-4 sm:p-5 space-y-3">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <h2 class="font-semibold">Daftar Kode Lisensi</h2>
-              <div class="flex items-center gap-1.5">
-                ${[['all', 'Semua'], ['unused', 'Tersedia'], ['used', 'Terpakai']].map(([val, label]) => `
-                  <button type="button" onclick="setAdminLicenseFilter('${val}')" class="h-8 px-3 rounded-full text-xs font-semibold transition ${state.adminLicenseFilter === val ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">${label}</button>
-                `).join('')}
-              </div>
-            </div>
-            ${shown.length === 0 ? `
-              <p class="py-10 text-center text-sm text-slate-400">Belum ada kode lisensi pada filter ini.</p>
-            ` : `
-              <div class="divide-y divide-slate-100">
-                ${shown.map(lic => `
-                  <div class="py-3 flex items-center justify-between gap-3">
-                    <div class="min-w-0">
-                      <div class="flex items-center gap-2 flex-wrap">
-                        <code class="text-sm font-bold font-mono tracking-wider">${escapeHTML(lic.code || lic.id)}</code>
-                        <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold ${lic.status === 'unused' ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-slate-500'}">${lic.status === 'unused' ? 'Tersedia' : 'Terpakai'}</span>
-                      </div>
-                      <p class="mt-0.5 text-xs text-slate-500 truncate">
-                        ${lic.status === 'used' ? `Dipakai oleh ${escapeHTML(lic.usedByEmail || lic.usedBy || '-')}` : (lic.note ? escapeHTML(lic.note) : 'Siap dikirim ke pembeli')}
-                      </p>
-                    </div>
-                    <div class="flex items-center gap-1 shrink-0">
-                      <button type="button" onclick="copyLicenseCode('${escapeHTML(lic.code || lic.id)}')" title="Salin kode" class="h-9 px-3 rounded-xl bg-slate-100 hover:bg-blue-50 text-slate-700 hover:text-blue-700 text-xs font-semibold inline-flex items-center gap-1.5 transition">
-                        <i data-lucide="copy" class="w-3.5 h-3.5"></i>Salin
-                      </button>
-                      ${lic.status === 'unused' ? `
-                        <button type="button" onclick="deleteUnusedLicense('${escapeHTML(lic.code || lic.id)}')" title="Hapus kode" class="w-9 h-9 inline-flex items-center justify-center rounded-xl text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition">
-                          <i data-lucide="trash-2" class="w-4 h-4"></i>
-                        </button>
-                      ` : ''}
-                    </div>
-                  </div>
-                `).join('')}
-              </div>
-            `}
-          </section>
-        </div>
-      `;
-    }
-
     // --- RENDER APLIKASI (SETELAH MASUK) ---
     function renderApp() {
       const summary = getSummary();
-      const isPro = isProUser();
-      const isAdmin = isAdminUser();
-      if (state.activeTab === 'admin' && !isAdmin) {
-        state.activeTab = 'dashboard';
-        syncUrl('dashboard', { replace: true });
-      }
       const navItems = [
         { id: 'dashboard', label: 'Beranda', icon: 'layout-dashboard' },
         { id: 'transactions', label: 'Transaksi', icon: 'receipt' },
         { id: 'goals', label: 'Target', icon: 'target' },
-        { id: 'calendar', label: 'Kalender', icon: 'calendar-days', pro: true },
-        { id: 'simulator', label: 'Simulasi', icon: 'calculator', pro: true },
-        { id: 'reports', label: 'Laporan', icon: 'pie-chart', pro: true }
+        { id: 'calendar', label: 'Kalender', icon: 'calendar-days' },
+        { id: 'simulator', label: 'Simulasi', icon: 'calculator' },
+        { id: 'reports', label: 'Laporan', icon: 'pie-chart' }
       ];
-      const pageTitle = state.activeTab === 'admin' && isAdmin ? 'Admin Lisensi' : (navItems.find(n => n.id === state.activeTab)?.label || 'Beranda');
+      const pageTitle = navItems.find(n => n.id === state.activeTab)?.label || 'Beranda';
 
       const filteredTx = state.transactions.filter(tx => {
         if (state.filterType !== 'all' && tx.type !== state.filterType) return false;
@@ -3609,30 +3205,10 @@
                   }">
                     <i data-lucide="${item.icon}" class="w-5 h-5"></i>
                     <span class="flex-1 text-left">${item.label}</span>
-                    ${item.pro && !isPro ? '<span class="px-1.5 py-0.5 rounded-md bg-amber-50 text-amber-700 text-[10px] font-bold">PRO</span>' : ''}
                   </button>
                 `;
               }).join('')}
-              ${isAdmin ? `
-                <div class="pt-2 mt-2 border-t border-slate-100">
-                  <button onclick="setActiveTab('admin')" aria-current="${state.activeTab === 'admin' ? 'page' : 'false'}" class="w-full h-11 flex items-center gap-3 px-3 rounded-xl text-sm font-medium transition ${
-                    state.activeTab === 'admin' ? 'bg-blue-50 text-blue-700' : 'text-slate-500 hover:bg-slate-100 hover:text-slate-900'
-                  }">
-                    <i data-lucide="key-round" class="w-5 h-5"></i>
-                    <span>Admin Lisensi</span>
-                  </button>
-                </div>
-              ` : ''}
             </nav>
-
-            ${!isPro ? `
-              <div class="px-3 pb-2">
-                <button type="button" onclick="openLicenseModal()" class="w-full p-3 rounded-2xl bg-amber-50 hover:bg-amber-100/70 border border-amber-200/70 text-left transition">
-                  <span class="flex items-center gap-1.5 text-xs font-bold text-amber-700"><i data-lucide="crown" class="w-3.5 h-3.5"></i>Upgrade ke Pro</span>
-                  <span class="block mt-0.5 text-[11px] text-slate-600">Gratis: ${state.transactions.length}/${FREE_MAX_TRANSACTIONS} transaksi · ${state.goals.length}/${FREE_MAX_GOALS} target</span>
-                </button>
-              </div>
-            ` : ''}
 
             <div class="p-3 border-t border-slate-200/80 flex items-center gap-2.5">
               <div class="w-9 h-9 rounded-full bg-blue-600 text-white font-semibold flex items-center justify-center text-sm shrink-0">
@@ -3666,17 +3242,6 @@
                       <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>Isi Contoh
                     </button>
                   ` : ''}
-                  ${!isPro ? `
-                    <button type="button" onclick="openLicenseModal()" title="Aktifkan TargetBank Pro" class="h-10 px-3 inline-flex items-center gap-1.5 rounded-full bg-amber-50 hover:bg-amber-100/70 border border-amber-200/70 text-amber-700 text-xs font-bold shrink-0 transition">
-                      <i data-lucide="crown" class="w-3.5 h-3.5"></i><span>Pro</span>
-                    </button>
-                  ` : isAdmin ? `
-                    <button type="button" onclick="setActiveTab('admin')" title="Admin Lisensi" class="md:hidden h-10 w-10 inline-flex items-center justify-center rounded-full bg-amber-50 text-amber-700 shrink-0 transition">
-                      <i data-lucide="key-round" class="w-4 h-4"></i>
-                    </button>
-                  ` : `
-                    <span class="hidden sm:inline-flex items-center gap-1 h-8 px-2.5 rounded-full bg-emerald-50 text-emerald-700 text-[11px] font-bold shrink-0"><i data-lucide="crown" class="w-3 h-3"></i>PRO</span>
-                  `}
                   ${renderInstallAppBtn()}
                   ${renderThemeToggleBtn()}
                   <button onclick="openQuickModal()" class="ob-primary-cta hidden md:inline-flex h-10 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold items-center gap-1.5 transition">
@@ -3925,7 +3490,7 @@
                 </div>
               ` : ''}
 
-              ${state.activeTab === 'simulator' ? (!isPro ? renderProPaywall('Simulasi Target', 'Hitung otomatis setoran harian, mingguan, dan bulanan untuk mencapai target tabunganmu.') : `
+              ${state.activeTab === 'simulator' ? `
                 <div class="grid lg:grid-cols-2 gap-4 items-start">
                   <section data-anim="enter" class="${UI.card} p-5 space-y-4">
                     ${[['sim-target', 'Target', state.simTarget], ['sim-current', 'Sudah terkumpul', state.simCurrent]].map(([id, label, value]) => `
@@ -3965,9 +3530,9 @@
                     </button>
                   </section>
                 </div>
-              `) : ''}
+              ` : ''}
 
-              ${state.activeTab === 'reports' ? (!isPro ? renderProPaywall('Laporan & Grafik', 'Lihat grafik pengeluaran per kategori, tren saldo 6 bulan, bulan paling hemat, dan kartu ringkasan siap bagikan.') : `
+              ${state.activeTab === 'reports' ? `
                 <div class="space-y-4">
                   ${thriftiest ? `
                     <button data-anim="enter" onclick="selectReportMonth('${thriftiest.ym}', true)" class="w-full flex items-center gap-3 p-4 rounded-2xl bg-amber-50 hover:bg-amber-100/70 text-left transition">
@@ -4075,9 +3640,8 @@
                     </section>
                   </div>
                 </div>
-              `) : ''}
-              ${state.activeTab === 'calendar' ? (!isPro ? renderProPaywall('Kalender 12 Bulan', 'Pantau arus masuk-keluar harian dan rekap 1 sampai 12 bulan penuh dalam satu tampilan kalender.') : renderTransactionCalendarTab(summary)) : ''}
-              ${state.activeTab === 'admin' && isAdmin ? renderAdminLicensesTab() : ''}
+              ` : ''}
+              ${state.activeTab === 'calendar' ? renderTransactionCalendarTab(summary) : ''}
             </main>
           </div>
 
@@ -4095,7 +3659,6 @@
           </nav>
 
           ${iosInstallModalOpen ? renderIosInstallModal() : ''}
-          ${state.licenseModalOpen ? renderLicenseModal() : ''}
           ${state.isQuickModalOpen ? renderSheet(`<h3 class="text-lg font-bold">${
             state.addBalanceMode && state.modalTxType === 'income' ? `Tambah Saldo ${ACCOUNTS[state.modalTxAccount].short}` : 'Catat'
           }</h3>`, 'closeQuickModal', renderTxForm('modal', summary)) : ''}
@@ -4213,7 +3776,6 @@
     function currentModalKey() {
       if (iosInstallModalOpen) return 'ios-install';
       if (!state.user) return state.authModalOpen ? 'auth' : '';
-      if (state.licenseModalOpen) return 'license';
       if (state.isQuickModalOpen) return 'quick';
       if (state.cashModalOpen) return 'cash';
       if (state.depositGoalId) return `deposit:${state.depositGoalId}`;
